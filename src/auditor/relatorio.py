@@ -1,6 +1,7 @@
 """Ficha da ligação em HTML, um arquivo só. Todo texto vindo da ligação é escapado."""
 
 from html import escape
+from textwrap import shorten
 
 from .tempo import unir
 
@@ -75,6 +76,10 @@ def _relogio(segundos: float) -> str:
     return f"{int(segundos // 60)}:{int(segundos % 60):02d}"
 
 
+def _curto(texto: str, limite: int) -> str:
+    return escape(shorten(texto, limite, placeholder="…"))
+
+
 def _plural(n: int, um: str, varios: str) -> str:
     return f"{n} {um if n == 1 else varios}"
 
@@ -96,7 +101,7 @@ def _linha_do_tempo(ficha: dict, duracao: float) -> str:
     for papel, nome in (("atendente", "Atendente"), ("cliente", "Cliente")):
         blocos = "".join(
             f'<button class="fala" style="{lugar(f["inicio"], f["fim"])};background:var(--{papel})" data-ir="{n}" '
-            f'data-dica="{_relogio(f["inicio"])} {nome}: {escape(f["texto"][:160])}" aria-label="{nome}, {_relogio(f["inicio"])}">'
+            f'data-dica="{_relogio(f["inicio"])} {nome}: {_curto(f["texto"], 160)}" aria-label="{nome}, {_relogio(f["inicio"])}">'
             "</button>"
             for n, f in enumerate(ficha["falas"])
             if f["papel"] == papel
@@ -129,7 +134,7 @@ def _checklist(ficha: dict) -> str:
             fala = ficha["falas"][item["prova"]]
             prova = (
                 f'<button class="prova" data-ir="{item["prova"]}">{_relogio(fala["inicio"])} '
-                f"“{escape(fala['texto'][:220])}”</button>"
+                f"“{_curto(fala['texto'], 220)}”</button>"
             )
         motivo = f'<p class="leve">{escape(item["motivo"])}</p>' if item["motivo"] else ""
         linhas.append(
@@ -141,12 +146,12 @@ def _checklist(ficha: dict) -> str:
 
 def html(ficha: dict, titulo: str, audio: str | None = None) -> str:
     t = ficha["tempos"]
-    duracao = t["duracao"] or 1.0
+    duracao, vezes = t["duracao"] or 1.0, t["interrupcoes_atendente"]
     numeros = [
         (f"{t['fala_atendente'] * 100:.0f}%", "da fala é do atendente"),
         (f"{t['silencio'] * 100:.0f}%", "da ligação em silêncio"),
         (f"{t['maior_silencio']:.0f} s", "na maior pausa"),
-        (str(t["interrupcoes_atendente"]), "vezes o atendente falou por cima"),
+        (str(vezes), "vez em que o atendente falou por cima" if vezes == 1 else "vezes em que o atendente falou por cima"),
     ]
     falas = "".join(
         f'<tr id="f{n}" data-t="{f["inicio"]}"><td><button data-ir="{n}">{_relogio(f["inicio"])}</button></td>'

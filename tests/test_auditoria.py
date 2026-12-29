@@ -64,6 +64,12 @@ def test_relatorio_escapa_o_que_vem_da_ligacao(estereo):
     assert "<b>x</b>" not in pagina and "0.2 <script>" not in pagina
 
 
+def test_relatorio_avisa_quando_corta_a_prova():
+    falas = [Fala(0.0, 2.0, "atendente", "Thank you for calling Acme Bank, how can I help you? " + "palavra " * 60).dict()]
+    pagina = html(Auditor(TranscritorFalso()).montar(falas, {"atendente": [(0, 2)], "cliente": []}, 3), "x")
+    assert "palavra…”" in pagina
+
+
 def test_telefone_corta_agudos_e_mantem_a_fala():
     t = np.arange(16000) / 16000
     grave, agudo = (0.3 * np.sin(2 * np.pi * f * t).astype(np.float32) for f in (1000, 6000))
