@@ -168,6 +168,18 @@ uv run pytest
   nos dois conjuntos.
 - Os números medidos ficam em `evals/resultados/`.
 
+### Proteção contra piora
+
+Todo pull request passa pelo [Portão de Qualidade](https://github.com/NebulozLTDA/portao-qualidade), que compara a regra nova
+com a atual nas 28 ligações de ajuste e bloqueia se ela piorou. Para rodar antes de enviar:
+
+```bash
+uvx --from git+https://github.com/NebulozLTDA/portao-qualidade portao rodar --base origin/main
+```
+
+Ele enxerga quedas de 3,6 pontos ou mais; as menores costumam passar. Só vigia a regra, lendo transcrição humana. Mudança na
+transcrição, nos tempos ou no LLM continua pedindo os comandos acima, rodados à mão.
+
 ## Limites conhecidos
 
 - **O checklist só foi medido em inglês**, e a regra só lê inglês. Não achei gravação pública de call center brasileiro.
@@ -184,4 +196,5 @@ uv run pytest
 
 [AppTek Call-Center Dialogues](https://huggingface.co/datasets/apptek-com/apptek_callcenter_dialogues) (CC BY-SA 4.0), que
 os autores destinam a avaliação, e [FLEURS](https://huggingface.co/datasets/google/fleurs) (CC BY 4.0). Os áudios não estão
-neste repositório. A imagem acima mostra uma ligação do primeiro conjunto e segue a licença dele.
+neste repositório. A imagem acima mostra uma ligação do primeiro conjunto e segue a licença dele, assim como as transcrições
+de 28 ligações em [`evals/portao/`](evals/portao/LICENCA.md).
