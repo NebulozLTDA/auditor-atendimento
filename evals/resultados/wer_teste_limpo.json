@@ -1,0 +1,27 @@
+{
+ "parte": "teste",
+ "condicao": "limpo",
+ "ligacoes": 56,
+ "palavras": 82375,
+ "wer": 0.0968,
+ "ic95": [
+  0.0822,
+  0.1123
+ ],
+ "por_sotaque": {
+  "en-AU": 0.0438,
+  "en-US_General": 0.046,
+  "en-CA": 0.0478,
+  "en-IE": 0.0705,
+  "en-US_Southern": 0.0738,
+  "en-ZA": 0.0908,
+  "en-US_Aave": 0.0946,
+  "en-GB_WLS": 0.1091,
+  "en-MX": 0.1227,
+  "en-GB_SCT": 0.123,
+  "en-GB": 0.1293,
+  "en-CN": 0.1414,
+  "en-IN": 0.1691,
+  "en-SG": 0.1904
+ }
+}

@@ -1,0 +1,27 @@
+{
+ "parte": "dev",
+ "condicao": "limpo",
+ "ligacoes": 28,
+ "palavras": 42079,
+ "wer": 0.0914,
+ "ic95": [
+  0.0814,
+  0.102
+ ],
+ "por_sotaque": {
+  "en-AU": 0.0511,
+  "en-IE": 0.0607,
+  "en-US_General": 0.0636,
+  "en-MX": 0.0692,
+  "en-US_Southern": 0.0716,
+  "en-US_Aave": 0.0833,
+  "en-ZA": 0.0945,
+  "en-IN": 0.0976,
+  "en-CA": 0.104,
+  "en-SG": 0.1082,
+  "en-GB_SCT": 0.1087,
+  "en-GB_WLS": 0.1089,
+  "en-GB": 0.1128,
+  "en-CN": 0.1372
+ }
+}

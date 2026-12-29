@@ -1,0 +1,23 @@
+{
+ "modelo": "parakeet",
+ "frases": 4,
+ "minutos": 0.8,
+ "condicoes": {
+  "limpo": {
+   "wer": 0.0842,
+   "ic95": [
+    0.0192,
+    0.1765
+   ],
+   "vezes_mais_rapido_que_a_fala": 14.2
+  },
+  "telefone": {
+   "wer": 0.1158,
+   "ic95": [
+    0.0926,
+    0.1609
+   ],
+   "vezes_mais_rapido_que_a_fala": 13.1
+  }
+ }
+}

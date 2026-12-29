@@ -1,0 +1,37 @@
+{
+ "parte": "dev",
+ "condicao": "limpo",
+ "ligacoes": 28,
+ "campos": {
+  "fala_atendente": {
+   "mediana_real": 0.629,
+   "mediana_medida": 0.637,
+   "erro_medio": 0.011,
+   "correlacao": 0.99
+  },
+  "silencio": {
+   "mediana_real": 0.147,
+   "mediana_medida": 0.197,
+   "erro_medio": 0.037,
+   "correlacao": 0.89
+  },
+  "maior_silencio": {
+   "mediana_real": 4.695,
+   "mediana_medida": 5.335,
+   "erro_medio": 1.512,
+   "correlacao": 0.67
+  },
+  "silencios_longos": {
+   "mediana_real": 0.0,
+   "mediana_medida": 0.0,
+   "erro_medio": 0.143,
+   "correlacao": 0.66
+  },
+  "interrupcoes_atendente": {
+   "mediana_real": 1.0,
+   "mediana_medida": 1.0,
+   "erro_medio": 1.464,
+   "correlacao": 0.84
+  }
+ }
+}

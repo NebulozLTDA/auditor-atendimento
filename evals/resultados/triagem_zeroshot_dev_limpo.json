@@ -1,0 +1,13 @@
+{
+ "segundo": "zeroshot",
+ "parte": "dev",
+ "fonte": "limpo",
+ "casos": 224,
+ "automatico": 0.509,
+ "acerto_do_automatico": 0.956,
+ "falhas": 38,
+ "falhas_apontadas": 22,
+ "falhas_para_revisao": 15,
+ "falhas_perdidas": 1,
+ "alarmes_falsos": 4
+}

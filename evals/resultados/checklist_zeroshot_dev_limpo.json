@@ -1,0 +1,80 @@
+{
+ "metodo": "zeroshot",
+ "parte": "dev",
+ "fonte": "limpo",
+ "ligacoes": 28,
+ "itens": {
+  "empresa": {
+   "falhas": 3,
+   "apontadas": 22,
+   "achadas": 3,
+   "precisao": 0.136,
+   "cobertura": 1.0,
+   "acerto": 0.321
+  },
+  "nome": {
+   "falhas": 9,
+   "apontadas": 10,
+   "achadas": 5,
+   "precisao": 0.5,
+   "cobertura": 0.556,
+   "acerto": 0.679
+  },
+  "oferece_ajuda": {
+   "falhas": 3,
+   "apontadas": 4,
+   "achadas": 3,
+   "precisao": 0.75,
+   "cobertura": 1.0,
+   "acerto": 0.964
+  },
+  "identifica_cliente": {
+   "falhas": 5,
+   "apontadas": 4,
+   "achadas": 2,
+   "precisao": 0.5,
+   "cobertura": 0.4,
+   "acerto": 0.821
+  },
+  "empatia": {
+   "falhas": 2,
+   "apontadas": 5,
+   "achadas": 2,
+   "precisao": 0.4,
+   "cobertura": 1.0,
+   "acerto": 0.643
+  },
+  "proximo_passo": {
+   "falhas": 0,
+   "apontadas": 26,
+   "achadas": 0,
+   "precisao": 0.0,
+   "cobertura": null,
+   "acerto": 0.071
+  },
+  "mais_ajuda": {
+   "falhas": 15,
+   "apontadas": 11,
+   "achadas": 11,
+   "precisao": 1.0,
+   "cobertura": 0.733,
+   "acerto": 0.857
+  },
+  "despedida": {
+   "falhas": 1,
+   "apontadas": 28,
+   "achadas": 1,
+   "precisao": 0.036,
+   "cobertura": 1.0,
+   "acerto": 0.036
+  }
+ },
+ "total": {
+  "falhas": 38,
+  "apontadas": 110,
+  "achadas": 27,
+  "precisao": 0.245,
+  "cobertura": 0.711,
+  "acerto": 0.549
+ }
+}

@@ -1,0 +1,57 @@
+[project]
+name = "auditor-atendimento"
+version = "0.1.0"
+description = "Audita ligações de atendimento: transcrição, tempos e checklist com prova."
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+    "fastapi>=0.170.2",
+    "llama-cpp-python>=0.3.38",
+    "onnx-asr[cpu,hub]>=0.13.0",
+    "soundfile>=0.14.0",
+    "soxr>=1.2.0",
+    "tokenizers>=0.23.3",
+    "uvicorn>=0.58.0",
+]
+
+[project.scripts]
+auditor = "auditor.cli:main"
+
+[build-system]
+requires = ["uv_build>=0.11,<0.12"]
+build-backend = "uv_build"
+
+[tool.uv.build-backend]
+module-name = "auditor"
+
+[tool.ruff]
+line-length = 128
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.pytest.ini_options]
+pythonpath = ["evals"]
+
+[dependency-groups]
+dev = [
+    "faster-whisper>=1.2.1",
+    "httpx>=0.29.0",
+    "jiwer>=4.0.0",
+    "pytest>=9.2.0",
+    "ruff>=0.17.8",
+    "whisper-normalizer>=1.1.1",
+]
+
+[tool.uv.sources]
+llama-cpp-python = { index = "llama" }
+
+[[tool.uv.index]]
+name = "llama"
+url = "https://abetlen.github.io/llama-cpp-python/whl/cpu"
+explicit = true
+
+[tool.ruff.lint.per-file-ignores]
+# Quebrar uma expressão regular ou o CSS no meio atrapalha mais do que a linha longa
+"src/auditor/regras.py" = ["E501"]
+"src/auditor/relatorio.py" = ["E501"]

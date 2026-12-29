@@ -1,0 +1,37 @@
+{
+ "parte": "teste",
+ "condicao": "telefone",
+ "ligacoes": 56,
+ "campos": {
+  "fala_atendente": {
+   "mediana_real": 0.638,
+   "mediana_medida": 0.655,
+   "erro_medio": 0.018,
+   "correlacao": 0.96
+  },
+  "silencio": {
+   "mediana_real": 0.176,
+   "mediana_medida": 0.229,
+   "erro_medio": 0.059,
+   "correlacao": 0.88
+  },
+  "maior_silencio": {
+   "mediana_real": 5.24,
+   "mediana_medida": 8.1,
+   "erro_medio": 2.913,
+   "correlacao": 0.86
+  },
+  "silencios_longos": {
+   "mediana_real": 0.0,
+   "mediana_medida": 0.0,
+   "erro_medio": 0.357,
+   "correlacao": 0.52
+  },
+  "interrupcoes_atendente": {
+   "mediana_real": 2.0,
+   "mediana_medida": 1.0,
+   "erro_medio": 1.893,
+   "correlacao": 0.73
+  }
+ }
+}
