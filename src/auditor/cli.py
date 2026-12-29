@@ -16,7 +16,12 @@ def main() -> None:
     from .auditoria import Auditor, segundo_leitor
     from .relatorio import html
 
-    ficha = Auditor(segundo=segundo_leitor(opcoes.segundo)).auditar(opcoes.audio, opcoes.atendente)
+    if not opcoes.audio.is_file():
+        p.error(f"não achei {opcoes.audio}")
+    try:
+        ficha = Auditor(segundo=segundo_leitor(opcoes.segundo)).auditar(opcoes.audio, opcoes.atendente)
+    except ValueError as erro:
+        p.error(str(erro))
     saida = opcoes.saida or opcoes.audio.with_suffix(".html")
     saida.write_text(html(ficha, opcoes.audio.stem, opcoes.audio.resolve().as_uri()))
     saida.with_suffix(".json").write_text(json.dumps(ficha, ensure_ascii=False, indent=1))

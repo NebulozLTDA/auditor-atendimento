@@ -1,0 +1,17 @@
+{
+ "segundo": "llm",
+ "parte": "teste",
+ "fonte": "telefone",
+ "casos": 448,
+ "automatico": 0.77,
+ "acerto_do_automatico": 0.907,
+ "acerto_ic95": [
+  0.872,
+  0.94
+ ],
+ "falhas": 96,
+ "falhas_apontadas": 72,
+ "falhas_para_revisao": 18,
+ "falhas_perdidas": 6,
+ "alarmes_falsos": 22
+}

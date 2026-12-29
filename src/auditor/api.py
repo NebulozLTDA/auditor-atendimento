@@ -4,6 +4,7 @@ Uma ligação de 10 minutos leva mais de um minuto de CPU, tempo demais para seg
 """
 
 import json
+import logging
 import os
 import re
 import uuid
@@ -55,8 +56,11 @@ class Fila:
         try:
             ficha = self._auditor.auditar(self.pasta / f"{id_}.audio", canal_atendente)
             self._gravar({**dados, "situacao": "pronta", "ficha": ficha})
-        except Exception as erro:  # um áudio ruim não pode derrubar a fila
-            self._gravar({**dados, "situacao": "erro", "erro": str(erro)[:300]})
+        except ValueError as erro:  # áudio errado: quem enviou precisa saber por quê
+            self._gravar({**dados, "situacao": "erro", "erro": str(erro)})
+        except Exception:  # defeito nosso: o detalhe fica no log do servidor, e a fila segue
+            logging.exception("auditoria %s falhou", id_)
+            self._gravar({**dados, "situacao": "erro", "erro": "falha ao auditar"})
 
     def fechar(self) -> None:
         self._fila.shutdown(cancel_futures=True)

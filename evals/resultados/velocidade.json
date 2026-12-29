@@ -1,0 +1,13 @@
+{
+ "nucleos": 4,
+ "ligacao_min": 10.4,
+ "segundos": {
+  "detector_de_voz": 8.9,
+  "transcricao": 37.6,
+  "llm": 47.8
+ },
+ "portugues_vezes_mais_rapido_que_a_fala": {
+  "parakeet": 24.4,
+  "whisper": 3.7
+ }
+}

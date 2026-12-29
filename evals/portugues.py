@@ -11,7 +11,6 @@ import json
 import random
 import sys
 import tarfile
-import time
 
 import dados
 import jiwer
@@ -57,7 +56,7 @@ def main() -> None:
     segundos = sum(len(onda) for _, _, onda in frases) / 16_000
     saida = {"modelo": modelo, "frases": len(frases), "minutos": round(segundos / 60, 1), "condicoes": {}}
     for condicao, passar in (("limpo", lambda onda: onda), ("telefone", passar_pelo_telefone)):
-        comeco, pares = time.perf_counter(), []
+        pares = []
         for _, real, onda in frases:
             m = jiwer.process_words(normalizar(real), normalizar(transcrever(passar(onda))))
             pares.append((m.substitutions + m.deletions + m.insertions, m.hits + m.substitutions + m.deletions))
@@ -65,7 +64,6 @@ def main() -> None:
         saida["condicoes"][condicao] = {
             "wer": round(sum(e for e, _ in pares) / sum(n for _, n in pares), 4),
             "ic95": [round(baixo, 4), round(alto, 4)],
-            "vezes_mais_rapido_que_a_fala": round(segundos / (time.perf_counter() - comeco), 1),
         }
         print(condicao, saida["condicoes"][condicao], flush=True)
     pasta = dados.RAIZ / "evals" / "resultados"

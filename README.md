@@ -14,7 +14,24 @@ Roda inteiro em CPU, com modelos abertos. A gravação não sai da máquina.
 encenadas, com fala espontânea. "Telefone" é o mesmo áudio passado por banda de 300 a 3400 Hz,
 8 kHz e mu-law, o que a rede telefônica faz. Máquina: 4 núcleos, sem GPU.
 
-A medição dos dois leitores juntos e a da transcrição em português estão em andamento.
+### Quanto da auditoria pode ser automática
+
+448 vereditos (56 ligações, 8 itens), a partir do áudio de telefone:
+
+| | |
+|---|---|
+| Vereditos automáticos | 77,0% |
+| Acerto dos automáticos | 90,7% (87,2 a 94,0) |
+| Falhas apontadas sozinhas | 72 de 96 |
+| Falhas mandadas para revisão | 18 de 96 |
+| **Falhas que passaram** | **6 de 96** |
+| Alarmes falsos | 22 |
+
+Uma pessoa revisa 103 itens, em vez de 448, e 90 das 96 falhas chegam até ela ou são apontadas. **Um em cada dez vereditos
+automáticos ainda está errado**, então a ficha serve para orientar o supervisor, não para punir sozinha.
+
+Nas 28 ligações de ajuste, com áudio original, o acerto era de 96,3%. Parte da queda é o telefone, parte é que os cortes
+foram ajustados naquelas ligações.
 
 ### Quanto a transcrição automática custa
 
@@ -30,6 +47,16 @@ atendimento para achar. IC 95% entre parênteses.
 **Transcrever mal não esconde falhas, inventa.** Quando o modelo erra o nome da empresa ou engole a saudação, a regra não
 encontra a prova e acusa o atendente. Quem audita com transcrição automática sem revisão pune gente que cumpriu o roteiro.
 
+O segundo leitor corta esses alarmes. No áudio de telefone:
+
+| Quem julga | Falhas achadas | Alarmes falsos | Falhas perdidas |
+|---|---|---|---|
+| Só a regra | 85 de 96 | 47 | 11 |
+| Só o LLM (Qwen3.5 2B) | 77 de 96 | 73 | 19 |
+| Os dois, com revisão na dúvida | 72 de 96, mais 18 em revisão | 22 | 6 |
+
+O LLM sozinho é o pior dos três. Ele vale como segunda opinião porque erra em lugares diferentes da regra.
+
 ### Transcrição
 
 Erro por palavra (WER) do Parakeet TDT 0.6B v3 em int8:
@@ -37,8 +64,13 @@ Erro por palavra (WER) do Parakeet TDT 0.6B v3 em int8:
 | Áudio | Original | Telefone |
 |---|---|---|
 | Inglês, call center (82 mil palavras) | 9,7% (8,2 a 11,2) | 13,0% (11,0 a 15,1) |
+| Português, frases lidas (100 frases, 20 min) | 8,1% (5,6 a 11,2) | 10,9% (8,0 a 14,2) |
+
 A média esconde o sotaque. Com áudio de telefone, o erro vai de 5,5% (Canadá) a 27,0% (Singapura), com 4 ligações por
 sotaque. Um call center com atendentes de várias regiões seria auditado com réguas diferentes.
+
+Em português, o Whisper small fez 10,7% no original e 13,3% no telefone, nas mesmas 100 frases. Os intervalos se
+sobrepõem, então a escolha pelo Parakeet é pela velocidade: 24 vezes mais rápido que a fala, contra 4 do Whisper.
 
 ### Tempos
 
@@ -95,6 +127,28 @@ curl --data-binary @ligacao.wav "http://localhost:8000/auditorias?canal_atendent
 A resposta traz o `id`. A ficha fica em `/auditorias/<id>/relatorio` e os dados em `/auditorias/<id>`. A API não tem
 autenticação: ponha uma na frente antes de expor.
 
+### Velocidade
+
+Uma ligação de 10,4 min, em 4 núcleos:
+
+| Instalação | Tempo total |
+|---|---|
+| Pacote pronto do llama.cpp, o que o `uv` baixa | 2 min 26 s |
+| llama.cpp compilado para a máquina | cerca de 1 min 34 s |
+
+No segundo caso, são 9 s no detector de voz, 38 s na transcrição e 48 s no LLM. Só vale a pena em CPU com AVX-512, e
+precisa de um compilador C++:
+
+```bash
+CMAKE_ARGS="-DGGML_NATIVE=ON" uv pip install --no-binary llama-cpp-python --reinstall-package llama-cpp-python llama-cpp-python==0.3.38
+uv run auditor ligacao.wav --atendente 1
+```
+
+**A instalação também mexe no veredito.** As duas arredondam diferente, e isso move as notas do LLM. Os números deste README
+são da versão compilada. Em 6 ligações de ajuste, 3 dos
+48 pareceres do LLM mudaram de uma para a outra. Se a decisão importa, refaça os cortes na máquina que vai rodar, com
+`evals/calibrar.py`.
+
 ## Avaliar
 
 ```bash
@@ -106,6 +160,7 @@ uv run python evals/tempos.py teste telefone
 uv run python evals/checklist.py regra teste telefone
 uv run python evals/triagem.py llm teste telefone
 uv run python evals/portugues.py parakeet
+uv run python evals/velocidade.py
 uv run pytest
 ```
 

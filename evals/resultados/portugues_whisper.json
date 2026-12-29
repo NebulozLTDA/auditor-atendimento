@@ -1,0 +1,21 @@
+{
+ "modelo": "whisper",
+ "frases": 100,
+ "minutos": 20.3,
+ "condicoes": {
+  "limpo": {
+   "wer": 0.1067,
+   "ic95": [
+    0.0805,
+    0.1384
+   ]
+  },
+  "telefone": {
+   "wer": 0.1328,
+   "ic95": [
+    0.1057,
+    0.1648
+   ]
+  }
+ }
+}

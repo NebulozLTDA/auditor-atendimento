@@ -106,7 +106,7 @@ def test_api_audio_ruim_vira_erro_e_a_fila_segue(tmp_path, estereo):
     with TestClient(criar(Auditor(TranscritorFalso()), tmp_path / "fila")) as cliente:
         ruim = cliente.post("/auditorias", content=io.BytesIO(b"nada disso").read()).json()["id"]
         bom = cliente.post("/auditorias", content=estereo.read_bytes()).json()["id"]
-        assert esperar(cliente, ruim)["situacao"] == "erro"
+        assert esperar(cliente, ruim)["erro"] == "não consegui ler o áudio. Use WAV, FLAC ou OGG"
         assert cliente.get(f"/auditorias/{ruim}/relatorio").status_code == 409
         assert esperar(cliente, bom)["situacao"] == "pronta"
 

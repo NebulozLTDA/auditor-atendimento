@@ -28,7 +28,10 @@ class Fala:
 
 def ler_canais(caminho: str | Path) -> np.ndarray:
     """Áudio em 16 kHz, no formato (canais, amostras)."""
-    onda, taxa = sf.read(caminho, dtype="float32", always_2d=True)
+    try:
+        onda, taxa = sf.read(caminho, dtype="float32", always_2d=True)
+    except sf.LibsndfileError:
+        raise ValueError("não consegui ler o áudio. Use WAV, FLAC ou OGG") from None
     onda = onda.T
     if taxa != TAXA:
         onda = np.stack([_reamostrar(canal, taxa, TAXA) for canal in onda])
