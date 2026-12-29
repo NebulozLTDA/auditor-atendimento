@@ -28,7 +28,6 @@ REGRAS: dict[str, list[str]] = {
         r"(?i:thank you for (?:calling|contacting)(?: the)? \w+ (?:bank|insurance|clinic|hotel|airlines?|travel|energy))",
     ],
     "nome": [
-        rf"^(?:[^.?!]*[.!?,] )?(?i:this is) {_NOME}[.!]",
         rf"(?i:my name(?:'s| is)) {_NOME}",
         rf"(?i:this is) {_NOME}(?: {_NOME})?,? (?i:speaking|from|here|with|at|calling|and|how)\b",
         rf"\b{_NOME},? (?i:speaking)\b",
@@ -67,7 +66,6 @@ REGRAS: dict[str, list[str]] = {
         r"(?i)\bconfirmation (?:e-?mail|number|text|message|sms)|look(?:ing)? forward to (?:see|meet)",
     ],
     "mais_ajuda": [
-        r"(?i)(?<!if there's )(?<!if there is )(?:anything|something|any ?thing) else\b",
         r"(?i)\bany (?:other|further|more|additional) (?:question|quer|concern|assist|help|information|particular)",
         r"(?i)\bany other\b[^.?!]{0,30}\?",
         r"(?i)\bfurther (?:questions?|assistance)\b[^.!]{0,15}\?",
