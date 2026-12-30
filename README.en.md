@@ -214,3 +214,9 @@ change to transcription, timings or the LLM still needs the commands above, run 
 authors intend for evaluation, and [FLEURS](https://huggingface.co/datasets/google/fleurs) (CC BY 4.0). The only audio in this
 repository is the one in the [demo](docs/LICENCA.md), built by `evals/demonstracao.py`. The demo and the image above show calls
 from the first dataset and follow its license, as do the transcripts of 28 calls in [`evals/portao/`](evals/portao/LICENCA.md).
+
+## License
+
+The code is under the [MIT](LICENSE) license. It does not cover the AppTek calls, which follow CC BY-SA 4.0: the files in
+[`docs/`](docs/LICENCA.md), the transcripts in [`evals/portao/`](evals/portao/LICENCA.md) and the lines quoted in the tests.
+The models are downloaded separately and have their own licenses.

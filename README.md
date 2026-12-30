@@ -206,3 +206,9 @@ os autores destinam a avaliação, e [FLEURS](https://huggingface.co/datasets/go
 repositório é o da [demonstração](docs/LICENCA.md), montada por `evals/demonstracao.py`. Ela e a imagem acima mostram ligações
 do primeiro conjunto e seguem a licença dele, assim como as transcrições de 28 ligações em
 [`evals/portao/`](evals/portao/LICENCA.md).
+
+## Licença
+
+O código está sob a licença [MIT](LICENSE). Ela não cobre as ligações da AppTek, que seguem a CC BY-SA 4.0: os arquivos de
+[`docs/`](docs/LICENCA.md), as transcrições de [`evals/portao/`](evals/portao/LICENCA.md) e as falas citadas nos testes. Os
+modelos são baixados à parte e têm licenças próprias.
