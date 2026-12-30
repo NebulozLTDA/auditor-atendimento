@@ -1,0 +1,210 @@
+# Auditor de Atendimento (Call Center Auditor)
+
+[Português](README.md)
+
+Takes the recording of a call center call and returns its report: transcript, timings (who spoke how much, pauses,
+interruptions) and an 8-item checklist, each item with the line that proves it. Two independent readers judge the checklist.
+Where they agree, the verdict comes out on its own. Where they disagree, the item goes to a person.
+
+It runs entirely on CPU, with open models. The recording never leaves the machine.
+
+![Report of one call, in Portuguese](docs/ficha.png)
+
+The code, the commands and the report are in Portuguese. In the image, two items failed ("Falhou"), one goes to review
+("Revisar") because the readers disagree, four passed ("Cumpriu") and one doesn't apply ("Não se aplica"). Below the checklist
+are the timings and the timeline of who spoke when. The 8 items: says the company's name, says their own name, offers help,
+identifies the customer, acknowledges the customer's problem, agrees on the next step, asks if anything else is needed, closes
+politely.
+
+## Results
+
+56 test calls in English (10.1 h, 14 accents, 56 agents), with no tuning done on them. The calls are staged, with spontaneous
+speech. "Telephone" is the same audio passed through a 300 to 3400 Hz band, 8 kHz and mu-law, which is what the telephone
+network does. Machine: 4 cores, no GPU.
+
+### How much of the audit can be automatic
+
+448 verdicts (56 calls, 8 items), from telephone audio:
+
+| | |
+|---|---|
+| Automatic verdicts | 77.0% |
+| Accuracy of the automatic ones | 90.7% (87.2 to 94.0) |
+| Failures flagged automatically | 72 of 96 |
+| Failures sent to review | 18 of 96 |
+| **Failures missed** | **6 of 96** |
+| False alarms | 22 |
+
+A person reviews 103 items instead of 448, and 90 of the 96 failures reach them or are flagged. **One in ten automatic verdicts
+is still wrong**, so the report is there to guide the supervisor, not to punish on its own.
+
+On the 28 tuning calls, with the original audio, accuracy was 96.3%. Part of the drop is the telephone, part is that the
+cutoffs were tuned on those calls.
+
+### What automatic transcription costs
+
+The checklist with the rule alone (regular expressions), on the same calls, changing the transcript it reads. There are 96
+service failures to find. 95% CI in parentheses.
+
+| Transcript | Failures found | Precision | False alarms |
+|---|---|---|---|
+| Human | 84 of 96 | 0.75 (0.67 to 0.83) | 28 |
+| Automatic, original audio | 84 of 96 | 0.67 (0.59 to 0.75) | 42 |
+| Automatic, telephone | 85 of 96 | 0.64 (0.56 to 0.73) | 47 |
+
+**Bad transcription doesn't hide failures, it invents them.** When the model gets the company's name wrong or swallows the
+greeting, the rule doesn't find the proof and accuses the agent. Auditing with automatic transcripts and no review punishes
+people who followed the script.
+
+The second reader cuts those alarms. On telephone audio:
+
+| Who judges | Failures found | False alarms | Failures missed |
+|---|---|---|---|
+| Rule alone | 85 of 96 | 47 | 11 |
+| LLM alone (Qwen3.5 2B) | 77 of 96 | 73 | 19 |
+| Both, with review when in doubt | 72 of 96, plus 18 in review | 22 | 6 |
+
+The LLM alone is the worst of the three. It is worth having as a second opinion because it errs in different places from the
+rule.
+
+### Transcription
+
+Word error rate (WER) of Parakeet TDT 0.6B v3 in int8:
+
+| Audio | Original | Telephone |
+|---|---|---|
+| English, call center (82 thousand words) | 9.7% (8.2 to 11.2) | 13.0% (11.0 to 15.1) |
+| Portuguese, read sentences (100 sentences, 20 min) | 8.1% (5.6 to 11.2) | 10.9% (8.0 to 14.2) |
+
+The average hides the accent. With telephone audio, the error goes from 5.5% (Canada) to 27.0% (Singapore), with 4 calls per
+accent. A call center with agents from several regions would be audited with different yardsticks.
+
+In Portuguese, Whisper small got 10.7% on the original and 13.3% on the telephone, on the same 100 sentences. The intervals
+overlap, so Parakeet was chosen for speed: 24 times faster than speech, against 4 for Whisper.
+
+### Timings
+
+Voice detector against human annotation, telephone audio:
+
+| Measure | Human median | Measured median | Mean error | Correlation |
+|---|---|---|---|---|
+| Agent's share of speech | 64% | 66% | 1.8 points | 0.96 |
+| Silence | 18% | 23% | 5.9 points | 0.88 |
+| Longest pause | 5.2 s | 8.1 s | 2.9 s | 0.86 |
+| Interruptions by the agent | 2 | 1 | 1.9 | 0.73 |
+
+The split of speech is reliable. The interruption count is good for comparing calls, not as an exact number.
+
+## How it works
+
+```
+2-channel recording ──> voice detector ──> timings
+        │                (Silero)
+        └──> transcription per channel ──> rule ───────┐
+             (Parakeet)       │                        ├──> agree: verdict with the proof
+                              └──────> local LLM ──────┘    disagree: human review
+```
+
+| Stage | File | The decision worth explaining |
+|---|---|---|
+| Transcription | `transcricao.py` | One channel per person, the way the phone system records. No need to guess who spoke, and interruptions are preserved. |
+| Timings | `tempo.py` | An interruption only counts if both keep talking at once for 0.8 s. "Uh-huh" is not an interruption. |
+| Rule | `regras.py` | Reads only the part of the call where the item applies: greeting at the start, goodbye at the end. |
+| LLM | `llm.py` | First points to the line, then judges only that line. The line is chosen among valid numbers, so the proof always exists. |
+| Calibration | `calibragem.py` | Qwen3.5 2B says "yes" to almost everything: a clear failure scores above 0.6. The order of the scores is good, so each item has its own cutoff, tuned outside the test. |
+| Report | `relatorio.py` | HTML in a single file. Clicking the item goes to the line and plays the audio. |
+| API | `api.py` | Takes the audio, answers right away and audits in a queue. The queue survives a restart. |
+
+The zero-shot classifier (mDeBERTa) was tested as the second reader and dropped. On the 28 tuning calls, validating one at a
+time, 22% of the failures it flagged were real, against 56% for the LLM.
+
+## Run it
+
+You need [uv](https://docs.astral.sh/uv/). The models (about 2 GB) are downloaded on the first run. The audio must have two
+channels, one per person.
+
+```bash
+uv run auditor ligacao.wav --atendente 1
+```
+
+`--atendente` is the channel the agent speaks on, 1 or 2.
+
+The API:
+
+```bash
+uv run uvicorn auditor.api:app
+curl --data-binary @ligacao.wav "http://localhost:8000/auditorias?canal_atendente=1"
+```
+
+The response brings the `id`. The report is at `/auditorias/<id>/relatorio` and the data at `/auditorias/<id>`. The API has no
+authentication: put some in front of it before exposing it.
+
+### Speed
+
+A 10.4 min call, on 4 cores:
+
+| Installation | Total time |
+|---|---|
+| Prebuilt llama.cpp package, the one `uv` downloads | 2 min 26 s |
+| llama.cpp built for the machine | about 1 min 34 s |
+
+In the second case, that is 9 s in the voice detector, 38 s in transcription and 48 s in the LLM. It is only worth it on a CPU
+with AVX-512, and it needs a C++ compiler:
+
+```bash
+CMAKE_ARGS="-DGGML_NATIVE=ON" uv pip install --no-binary llama-cpp-python --reinstall-package llama-cpp-python llama-cpp-python==0.3.38
+uv run auditor ligacao.wav --atendente 1
+```
+
+**The installation also affects the verdict.** The two round differently, and that moves the LLM's scores. The numbers in this
+README are from the built version. On 6 tuning calls, 3 of the 48 LLM opinions changed from one to the other. If the decision
+matters, redo the cutoffs on the machine that will run it, with `evals/calibrar.py`.
+
+## Evaluate
+
+```bash
+uv run python evals/amostra.py
+uv run python evals/transcrever.py limpo
+uv run python evals/transcrever.py telefone teste
+uv run python evals/wer.py teste telefone
+uv run python evals/tempos.py teste telefone
+uv run python evals/checklist.py regra teste telefone
+uv run python evals/triagem.py llm teste telefone
+uv run python evals/portugues.py parakeet
+uv run python evals/velocidade.py
+uv run pytest
+```
+
+- 28 calls form the `dev` set, the only one used to write the rules and tune the cutoffs. No agent appears in both sets.
+- The measured numbers are in `evals/resultados/`.
+
+### Guarding against regressions
+
+Every pull request goes through [Portão de Qualidade](https://github.com/NebulozLTDA/portao-qualidade), a quality gate that
+compares the new rule with the current one on the 28 tuning calls and blocks if it got worse. To run it before pushing:
+
+```bash
+uvx --from git+https://github.com/NebulozLTDA/portao-qualidade portao rodar --base origin/main
+```
+
+It sees drops of 3.6 points or more; smaller ones usually get through. It only watches the rule, reading human transcripts. A
+change to transcription, timings or the LLM still needs the commands above, run by hand.
+
+## Known limits
+
+- **The checklist was only measured in English**, and the rule only reads English. I found no public recording of a Brazilian
+  call center. In Portuguese, only transcription was tested, with sentences read aloud, which are easier than a call.
+- **The labels are from AI, not from people.** Models read the human transcripts with the guide in `evals/CRITERIOS.md`. A
+  second model redid 28 of the 56 test calls and agreed on 96% or more of each item. Both can be wrong in the same way.
+- The calls are staged. Real customers talk over the agent, with noise and anger.
+- Some items have few failures in the test (empathy 4, goodbye 4, next step 5). The total is more reliable than each item.
+- A ninth item, "confirms understanding", was dropped before any measurement: the labelers said "yes" in 78 of 84 calls and
+  didn't agree on the exceptions.
+- The telephone is simulated. Packet loss and echo were left out.
+
+## Data
+
+[AppTek Call-Center Dialogues](https://huggingface.co/datasets/apptek-com/apptek_callcenter_dialogues) (CC BY-SA 4.0), which its
+authors intend for evaluation, and [FLEURS](https://huggingface.co/datasets/google/fleurs) (CC BY 4.0). The audio files are not
+in this repository. The image above shows a call from the first dataset and follows its license, as do the transcripts of 28
+calls in [`evals/portao/`](evals/portao/LICENCA.md).

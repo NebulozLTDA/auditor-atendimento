@@ -1,5 +1,7 @@
 # Auditor de Atendimento
 
+[English](README.en.md)
+
 Recebe a gravação de uma ligação de call center e devolve a ficha dela: transcrição, tempos (quem falou quanto, pausas,
 interrupções) e um checklist de 8 itens, cada um com a fala que o prova. Dois leitores independentes julgam o checklist.
 Onde concordam, o veredito sai sozinho. Onde discordam, o item vai para uma pessoa.
