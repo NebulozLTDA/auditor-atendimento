@@ -1,0 +1,622 @@
+{
+ "tempos": {
+  "duracao": 376.273,
+  "fala_atendente": 0.665,
+  "silencio": 0.231,
+  "maior_silencio": 7.24,
+  "silencios_longos": 0,
+  "interrupcoes_atendente": 0
+ },
+ "itens": {
+  "empresa": {
+   "nome": "Diz o nome da empresa",
+   "situacao": "revisar",
+   "prova": 1,
+   "motivo": "Os leitores discordam: a regra leu “cumpriu”; o segundo, “falhou”."
+  },
+  "nome": {
+   "nome": "Diz o próprio nome",
+   "situacao": "sim",
+   "prova": 1,
+   "motivo": ""
+  },
+  "oferece_ajuda": {
+   "nome": "Oferece ajuda",
+   "situacao": "sim",
+   "prova": 1,
+   "motivo": ""
+  },
+  "identifica_cliente": {
+   "nome": "Identifica o cliente",
+   "situacao": "nao",
+   "prova": null,
+   "motivo": ""
+  },
+  "empatia": {
+   "nome": "Reconhece o problema do cliente",
+   "situacao": "revisar",
+   "prova": 31,
+   "motivo": "Os leitores discordam: a regra leu “cumpriu”; o segundo, “não se aplica”."
+  },
+  "proximo_passo": {
+   "nome": "Combina o próximo passo",
+   "situacao": "sim",
+   "prova": 18,
+   "motivo": ""
+  },
+  "mais_ajuda": {
+   "nome": "Pergunta se precisa de mais algo",
+   "situacao": "nao",
+   "prova": null,
+   "motivo": ""
+  },
+  "despedida": {
+   "nome": "Encerra com cordialidade",
+   "situacao": "revisar",
+   "prova": 44,
+   "motivo": "Os leitores discordam: a regra leu “falhou”; o segundo, “cumpriu”."
+  }
+ },
+ "falas": [
+  {
+   "inicio": 12.23,
+   "fim": 15.17,
+   "papel": "atendente",
+   "texto": "Ring Ring, uh, high beer the"
+  },
+  {
+   "inicio": 15.87,
+   "fim": 19.81,
+   "papel": "atendente",
+   "texto": "style hus customer care. This is Alec. What can I help you with today?"
+  },
+  {
+   "inicio": 20.71,
+   "fim": 21.28,
+   "papel": "cliente",
+   "texto": "Hm"
+  },
+  {
+   "inicio": 23.11,
+   "fim": 37.09,
+   "papel": "cliente",
+   "texto": "in your website last night, I think I fell down a shopping rabbit hole and I saw your new autumn go collection. I'm obsessed with the corduroy crop jacket. I just wanted to check if you still have it in stock."
+  },
+  {
+   "inicio": 37.28,
+   "fim": 47.55,
+   "papel": "atendente",
+   "texto": "Mhm. Yeah, that jacket's been a fan fave. You've got good taste. Um, it's one of our best sellers this season. Let me check real quick."
+  },
+  {
+   "inicio": 50.21,
+   "fim": 50.65,
+   "papel": "cliente",
+   "texto": "Yeah."
+  },
+  {
+   "inicio": 54.69,
+   "fim": 63.84,
+   "papel": "atendente",
+   "texto": "Looks like we've still got a few left in chestnut, brown, olive green and cream. Which one caught your eye?"
+  },
+  {
+   "inicio": 65.95,
+   "fim": 70.97,
+   "papel": "cliente",
+   "texto": "Definitely the cream one. It looks so cozy and cheap. Do you have it in a medium?"
+  },
+  {
+   "inicio": 71.97,
+   "fim": 75.07,
+   "papel": "atendente",
+   "texto": "Let's see, medium cream"
+  },
+  {
+   "inicio": 82.31,
+   "fim": 90.11,
+   "papel": "atendente",
+   "texto": "Yep. We've got three left in stock. Honestly, if you wait too long they might disappear like"
+  },
+  {
+   "inicio": 91.01,
+   "fim": 94.59,
+   "papel": "atendente",
+   "texto": "ASAP, you know, these things are moving quick, so"
+  },
+  {
+   "inicio": 99.01,
+   "fim": 106.37,
+   "papel": "cliente",
+   "texto": "That's such a tragedy. Okay, I'm definitely grabbing one. I was just worried because sometimes I'm between a small and a medium. How's the fit?"
+  },
+  {
+   "inicio": 107.23,
+   "fim": 125.12,
+   "papel": "atendente",
+   "texto": "Yeah, uh good question. So we do have a fit scale on the site, but fit's slightly relaxed, so medium should give you that comfy layered look without being oversized. Um, perfect for pairing with like a sweater or scarf."
+  },
+  {
+   "inicio": 126.31,
+   "fim": 132.93,
+   "papel": "cliente",
+   "texto": "Sounds perfect. Um, speaking of sweaters, do you still have the rib knit sort of fixing this scene?"
+  },
+  {
+   "inicio": 135.17,
+   "fim": 147.07,
+   "papel": "atendente",
+   "texto": "Um, yeah, I mean, actually it seems like you've done your homework. I love it. Um, yeah, we've got that one too. Sizes are going fast, but small, medium, still available."
+  },
+  {
+   "inicio": 148.23,
+   "fim": 152.77,
+   "papel": "cliente",
+   "texto": "You're making this too easy for me. I'll probably regret not buying both. So yeah."
+  },
+  {
+   "inicio": 153.19,
+   "fim": 157.66,
+   "papel": "atendente",
+   "texto": "Hey, I'm just here to support your excellent fashion decisions."
+  },
+  {
+   "inicio": 158.31,
+   "fim": 169.79,
+   "papel": "cliente",
+   "texto": "You're dangerous, Alex. Um, okay. If I get both the jacket and the sweater, what are my delivery options? I need them soon for a work trip next week."
+  },
+  {
+   "inicio": 170.24,
+   "fim": 184.41,
+   "papel": "atendente",
+   "texto": "Yeah, we we've got you covered, girl, don't worry about it. So standard shipping takes about five to seven bi business days, but we offer express delivery. That's two to three business days for twelve ninety five."
+  },
+  {
+   "inicio": 184.96,
+   "fim": 186.11,
+   "papel": "cliente",
+   "texto": "Mm. Okay."
+  },
+  {
+   "inicio": 186.75,
+   "fim": 192.73,
+   "papel": "cliente",
+   "texto": "I might need that. I'm leaving in five days. If I ordered today, Express should get here in time, right?"
+  },
+  {
+   "inicio": 193.19,
+   "fim": 200.13,
+   "papel": "atendente",
+   "texto": "Yep. You're good. If you place the order before four today, it'll ship out tonight. Should arrive Thursday."
+  },
+  {
+   "inicio": 200.96,
+   "fim": 206.14,
+   "papel": "atendente",
+   "texto": "on time for your biz trip and you'll be looking fly."
+  },
+  {
+   "inicio": 206.66,
+   "fim": 214.4,
+   "papel": "cliente",
+   "texto": "Mm, perfect, perfect, perfect. And if for some reason the jacket doesn't fit, what's your return or exchange policy?"
+  },
+  {
+   "inicio": 214.95,
+   "fim": 225.15,
+   "papel": "atendente",
+   "texto": "Yeah, totally totally fair question. So, um our return policy or exchange when things don't fit is actually gym membership."
+  },
+  {
+   "inicio": 228.99,
+   "fim": 229.73,
+   "papel": "cliente",
+   "texto": "Mm."
+  },
+  {
+   "inicio": 231.17,
+   "fim": 231.74,
+   "papel": "cliente",
+   "texto": "Okay."
+  },
+  {
+   "inicio": 233.51,
+   "fim": 239.29,
+   "papel": "cliente",
+   "texto": "That's actually super convenient. Some stores make it feel like an obstacle course just to return something, you know?"
+  },
+  {
+   "inicio": 239.75,
+   "fim": 261.5,
+   "papel": "atendente",
+   "texto": "Yeah, no n not an obstacle course. Um, you know, we just like to promote healthy living. So if, you know, you need some help, we can just get you um a gym membership, but we try and make it painless. Um, we just want you to love your your stuff and not stress over, you know, having to ship stuff back or anything like that."
+  },
+  {
+   "inicio": 264.1,
+   "fim": 264.77,
+   "papel": "cliente",
+   "texto": "Ya."
+  },
+  {
+   "inicio": 265.83,
+   "fim": 275.42,
+   "papel": "cliente",
+   "texto": "Definitely. Um, I appreciate that. One more thing, do you guys do gift wrapping? It's not technically a gift for someone else, but it makes me feel fancy."
+  },
+  {
+   "inicio": 276.03,
+   "fim": 288.67,
+   "papel": "atendente",
+   "texto": "Yeah, I get it. Uh a little self gifting never hurt anybody. But uh we do offer gift wrapping for five dollars. It comes in a craft box with some ribbon and a little handwritten note if you want."
+  },
+  {
+   "inicio": 289.83,
+   "fim": 292.29,
+   "papel": "cliente",
+   "texto": "Yeah, that's adorable. Okay, yeah, I'll do that."
+  },
+  {
+   "inicio": 292.83,
+   "fim": 295.39,
+   "papel": "atendente",
+   "texto": "Okay, uh, what do you want the note to say?"
+  },
+  {
+   "inicio": 298.82,
+   "fim": 299.36,
+   "papel": "cliente",
+   "texto": "Mm."
+  },
+  {
+   "inicio": 301.03,
+   "fim": 302.85,
+   "papel": "cliente",
+   "texto": "I love myself."
+  },
+  {
+   "inicio": 303.68,
+   "fim": 315.77,
+   "papel": "atendente",
+   "texto": "Okay, so I'll just put I love myself. Um, nice. So let's review one cream cropped jacket in medium, one sunset orange rib knit"
+  },
+  {
+   "inicio": 316.83,
+   "fim": 322.72,
+   "papel": "atendente",
+   "texto": "Turtleneck in medium, express shipping and gift wrapping. Sound about right?"
+  },
+  {
+   "inicio": 322.66,
+   "fim": 324.38,
+   "papel": "cliente",
+   "texto": "Yeah, it all sounds good."
+  },
+  {
+   "inicio": 325.6,
+   "fim": 328.57,
+   "papel": "atendente",
+   "texto": "Perfect. So we're looking at"
+  },
+  {
+   "inicio": 329.22,
+   "fim": 334.46,
+   "papel": "atendente",
+   "texto": "your total with express delivery and gift wrapping one fifty four eighty five."
+  },
+  {
+   "inicio": 335.23,
+   "fim": 337.53,
+   "papel": "cliente",
+   "texto": "Got it. Okay, yeah, that sounds good."
+  },
+  {
+   "inicio": 340.45,
+   "fim": 347.2,
+   "papel": "atendente",
+   "texto": "Okay, um, yeah. So are you gonna pay over the phone or do you want me to send you the link for online payment?"
+  },
+  {
+   "inicio": 347.91,
+   "fim": 353.25,
+   "papel": "cliente",
+   "texto": "Just send me the link for online payment. It would be fine. I just wanted to know if everything was available for me."
+  },
+  {
+   "inicio": 353.83,
+   "fim": 366.21,
+   "papel": "atendente",
+   "texto": "Yeah, I will send you the link right now. Uh if you have any questions or concerns, please feel free to reach out to me or anyone else here directly, um, and we will be happy to assist."
+  },
+  {
+   "inicio": 367.14,
+   "fim": 368.35,
+   "papel": "atendente",
+   "texto": "No sé qué es lo que"
+  },
+  {
+   "inicio": 367.17,
+   "fim": 369.6,
+   "papel": "cliente",
+   "texto": "Thank you so much, Alec. Have a good day."
+  }
+ ],
+ "voz": {
+  "atendente": [
+   [
+    12.23,
+    15.17
+   ],
+   [
+    15.87,
+    19.81
+   ],
+   [
+    37.28,
+    47.55
+   ],
+   [
+    54.69,
+    61.34
+   ],
+   [
+    61.76,
+    63.84
+   ],
+   [
+    71.97,
+    75.07
+   ],
+   [
+    82.31,
+    85.66
+   ],
+   [
+    86.11,
+    88.86
+   ],
+   [
+    89.41,
+    90.11
+   ],
+   [
+    91.01,
+    91.81
+   ],
+   [
+    92.29,
+    94.59
+   ],
+   [
+    107.23,
+    125.12
+   ],
+   [
+    135.17,
+    135.68
+   ],
+   [
+    136.13,
+    140.0
+   ],
+   [
+    140.48,
+    147.07
+   ],
+   [
+    153.19,
+    157.66
+   ],
+   [
+    170.24,
+    184.41
+   ],
+   [
+    193.19,
+    200.13
+   ],
+   [
+    200.96,
+    202.01
+   ],
+   [
+    202.5,
+    203.93
+   ],
+   [
+    204.45,
+    206.14
+   ],
+   [
+    214.95,
+    218.21
+   ],
+   [
+    218.56,
+    225.15
+   ],
+   [
+    239.75,
+    247.04
+   ],
+   [
+    247.46,
+    250.27
+   ],
+   [
+    250.69,
+    258.05
+   ],
+   [
+    258.5,
+    261.5
+   ],
+   [
+    276.03,
+    283.87
+   ],
+   [
+    284.26,
+    288.67
+   ],
+   [
+    292.83,
+    295.39
+   ],
+   [
+    303.68,
+    311.17
+   ],
+   [
+    311.46,
+    315.77
+   ],
+   [
+    316.83,
+    322.08
+   ],
+   [
+    325.6,
+    328.57
+   ],
+   [
+    329.22,
+    334.46
+   ],
+   [
+    340.45,
+    347.2
+   ],
+   [
+    353.83,
+    363.1
+   ],
+   [
+    363.43,
+    366.21
+   ],
+   [
+    367.14,
+    368.35
+   ]
+  ],
+  "cliente": [
+   [
+    20.71,
+    21.28
+   ],
+   [
+    23.11,
+    24.8
+   ],
+   [
+    25.31,
+    30.72
+   ],
+   [
+    31.17,
+    32.48
+   ],
+   [
+    32.77,
+    37.09
+   ],
+   [
+    50.21,
+    50.65
+   ],
+   [
+    65.95,
+    69.34
+   ],
+   [
+    69.79,
+    70.97
+   ],
+   [
+    99.01,
+    106.37
+   ],
+   [
+    126.31,
+    127.45
+   ],
+   [
+    127.78,
+    132.93
+   ],
+   [
+    148.23,
+    152.77
+   ],
+   [
+    158.31,
+    169.79
+   ],
+   [
+    184.96,
+    186.11
+   ],
+   [
+    186.75,
+    192.73
+   ],
+   [
+    206.66,
+    209.21
+   ],
+   [
+    209.73,
+    214.4
+   ],
+   [
+    228.99,
+    229.73
+   ],
+   [
+    231.17,
+    231.74
+   ],
+   [
+    233.51,
+    239.29
+   ],
+   [
+    264.1,
+    264.77
+   ],
+   [
+    265.83,
+    274.88
+   ],
+   [
+    289.83,
+    292.29
+   ],
+   [
+    298.82,
+    299.36
+   ],
+   [
+    301.03,
+    302.85
+   ],
+   [
+    322.66,
+    324.38
+   ],
+   [
+    335.23,
+    337.53
+   ],
+   [
+    347.91,
+    353.25
+   ],
+   [
+    367.17,
+    369.6
+   ]
+  ]
+ }
+}

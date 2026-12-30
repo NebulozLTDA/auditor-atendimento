@@ -8,6 +8,9 @@ Where they agree, the verdict comes out on its own. Where they disagree, the ite
 
 It runs entirely on CPU, with open models. The recording never leaves the machine.
 
+**[Listen to an audited call](https://nebulozltda.github.io/auditor-atendimento/)**, with nothing to install. The call is in
+English, the report in Portuguese.
+
 ![Report of one call, in Portuguese](docs/ficha.png)
 
 The code, the commands and the report are in Portuguese. In the image, two items failed ("Falhou"), one goes to review
@@ -208,6 +211,6 @@ change to transcription, timings or the LLM still needs the commands above, run 
 ## Data
 
 [AppTek Call-Center Dialogues](https://huggingface.co/datasets/apptek-com/apptek_callcenter_dialogues) (CC BY-SA 4.0), which its
-authors intend for evaluation, and [FLEURS](https://huggingface.co/datasets/google/fleurs) (CC BY 4.0). The audio files are not
-in this repository. The image above shows a call from the first dataset and follows its license, as do the transcripts of 28
-calls in [`evals/portao/`](evals/portao/LICENCA.md).
+authors intend for evaluation, and [FLEURS](https://huggingface.co/datasets/google/fleurs) (CC BY 4.0). The only audio in this
+repository is the one in the [demo](docs/LICENCA.md), built by `evals/demonstracao.py`. The demo and the image above show calls
+from the first dataset and follow its license, as do the transcripts of 28 calls in [`evals/portao/`](evals/portao/LICENCA.md).

@@ -8,6 +8,8 @@ Onde concordam, o veredito sai sozinho. Onde discordam, o item vai para uma pess
 
 Roda inteiro em CPU, com modelos abertos. A gravação não sai da máquina.
 
+**[Ouça uma ligação auditada](https://nebulozltda.github.io/auditor-atendimento/)**, sem instalar nada.
+
 ![Ficha de uma ligação](docs/ficha.png)
 
 ## Resultados
@@ -200,6 +202,7 @@ transcrição, nos tempos ou no LLM continua pedindo os comandos acima, rodados 
 ## Dados
 
 [AppTek Call-Center Dialogues](https://huggingface.co/datasets/apptek-com/apptek_callcenter_dialogues) (CC BY-SA 4.0), que
-os autores destinam a avaliação, e [FLEURS](https://huggingface.co/datasets/google/fleurs) (CC BY 4.0). Os áudios não estão
-neste repositório. A imagem acima mostra uma ligação do primeiro conjunto e segue a licença dele, assim como as transcrições
-de 28 ligações em [`evals/portao/`](evals/portao/LICENCA.md).
+os autores destinam a avaliação, e [FLEURS](https://huggingface.co/datasets/google/fleurs) (CC BY 4.0). O único áudio neste
+repositório é o da [demonstração](docs/LICENCA.md), montada por `evals/demonstracao.py`. Ela e a imagem acima mostram ligações
+do primeiro conjunto e seguem a licença dele, assim como as transcrições de 28 ligações em
+[`evals/portao/`](evals/portao/LICENCA.md).
