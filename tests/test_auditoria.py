@@ -111,6 +111,16 @@ def test_api_audio_ruim_vira_erro_e_a_fila_segue(tmp_path, estereo):
         assert esperar(cliente, bom)["situacao"] == "pronta"
 
 
+def test_api_nao_mostra_o_erro_interno(tmp_path, estereo):
+    class Quebrado:
+        def auditar(self, caminho, canal_atendente):
+            raise RuntimeError(f"modelo ausente em {caminho}")
+
+    with TestClient(criar(Quebrado(), tmp_path / "fila")) as cliente:
+        id_ = cliente.post("/auditorias", content=estereo.read_bytes()).json()["id"]
+        assert esperar(cliente, id_) == {"id": id_, "canal_atendente": 1, "situacao": "erro", "erro": "falha ao auditar"}
+
+
 def test_api_retoma_o_que_ficou_na_fila(tmp_path, estereo):
     pasta, id_ = tmp_path / "fila", "a" * 32
     pasta.mkdir()
