@@ -170,7 +170,10 @@ uv run pytest
 
 ### Proteção contra piora
 
-Todo pull request passa pelo [Portão de Qualidade](https://github.com/NebulozLTDA/portao-qualidade), que compara a regra nova
+Todo pull request passa por duas verificações: `testes`, que roda os testes unitários e o ruff, e `portao`. Os testes não
+carregam os modelos.
+
+A `portao` é o [Portão de Qualidade](https://github.com/NebulozLTDA/portao-qualidade), que compara a regra nova
 com a atual nas 28 ligações de ajuste e bloqueia se ela piorou. Para rodar antes de enviar:
 
 ```bash
