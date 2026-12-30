@@ -180,8 +180,11 @@ uv run pytest
 
 ### Guarding against regressions
 
-Every pull request goes through [Portão de Qualidade](https://github.com/NebulozLTDA/portao-qualidade), a quality gate that
-compares the new rule with the current one on the 28 tuning calls and blocks if it got worse. To run it before pushing:
+Every pull request goes through two checks: `testes`, which runs the unit tests and ruff, and `portao`. The tests don't load
+the models.
+
+`portao` is [Portão de Qualidade](https://github.com/NebulozLTDA/portao-qualidade), a quality gate that compares the new rule
+with the current one on the 28 tuning calls and blocks if it got worse. To run it before pushing:
 
 ```bash
 uvx --from git+https://github.com/NebulozLTDA/portao-qualidade portao rodar --base origin/main
