@@ -27,7 +27,7 @@ p{margin:0}.leve{color:var(--tinta2)}
 .numeros{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
 .numeros b{display:block;font-size:28px;line-height:1.2;font-weight:600}
 .numeros span{color:var(--tinta2);font-size:14px}
-audio{width:100%;margin-top:20px}
+audio{width:100%;margin-top:20px;position:sticky;top:0;z-index:2;background:var(--plano)}
 .faixas{padding-left:84px}
 .faixa{position:relative;height:26px;border-bottom:1px solid var(--linha)}
 .faixa>em{position:absolute;left:-84px;top:3px;font-style:normal;font-size:14px;color:var(--tinta2);display:flex;gap:6px;
