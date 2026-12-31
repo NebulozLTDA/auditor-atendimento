@@ -76,5 +76,15 @@
   "precisao": 0.868,
   "cobertura": 0.868,
   "acerto": 0.946
+ },
+ "ic95": {
+  "precisao": [
+   0.767,
+   0.966
+  ],
+  "cobertura": [
+   0.778,
+   0.971
+  ]
  }
 }

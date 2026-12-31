@@ -1,0 +1,90 @@
+{
+ "metodo": "llm",
+ "parte": "teste2",
+ "fonte": "telefone",
+ "ligacoes": 55,
+ "itens": {
+  "empresa": {
+   "falhas": 6,
+   "apontadas": 23,
+   "achadas": 6,
+   "precisao": 0.261,
+   "cobertura": 1.0,
+   "acerto": 0.691
+  },
+  "nome": {
+   "falhas": 15,
+   "apontadas": 40,
+   "achadas": 15,
+   "precisao": 0.375,
+   "cobertura": 1.0,
+   "acerto": 0.545
+  },
+  "oferece_ajuda": {
+   "falhas": 6,
+   "apontadas": 10,
+   "achadas": 5,
+   "precisao": 0.5,
+   "cobertura": 0.833,
+   "acerto": 0.891
+  },
+  "identifica_cliente": {
+   "falhas": 11,
+   "apontadas": 20,
+   "achadas": 9,
+   "precisao": 0.45,
+   "cobertura": 0.818,
+   "acerto": 0.764
+  },
+  "empatia": {
+   "falhas": 4,
+   "apontadas": 2,
+   "achadas": 1,
+   "precisao": 0.5,
+   "cobertura": 0.25,
+   "acerto": 0.818
+  },
+  "proximo_passo": {
+   "falhas": 1,
+   "apontadas": 0,
+   "achadas": 0,
+   "precisao": null,
+   "cobertura": 0.0,
+   "acerto": 0.982
+  },
+  "mais_ajuda": {
+   "falhas": 25,
+   "apontadas": 44,
+   "achadas": 25,
+   "precisao": 0.568,
+   "cobertura": 1.0,
+   "acerto": 0.655
+  },
+  "despedida": {
+   "falhas": 3,
+   "apontadas": 8,
+   "achadas": 3,
+   "precisao": 0.375,
+   "cobertura": 1.0,
+   "acerto": 0.909
+  }
+ },
+ "total": {
+  "falhas": 71,
+  "apontadas": 147,
+  "achadas": 64,
+  "precisao": 0.435,
+  "cobertura": 0.901,
+  "acerto": 0.782
+ },
+ "ic95": {
+  "precisao": [
+   0.358,
+   0.519
+  ],
+  "cobertura": [
+   0.828,
+   0.973
+  ]
+ }
+}

@@ -9,12 +9,12 @@
   "problema": 0.347
  },
  "llm": {
-  "empresa": 0.7256,
-  "nome": 0.8767,
-  "oferece_ajuda": 0.7491,
-  "identifica_cliente": 0.6448,
-  "empatia": 0.5287,
-  "mais_ajuda": 0.7715,
-  "problema": 0.6747
+  "empresa": 0.7952,
+  "nome": 0.8414,
+  "oferece_ajuda": 0.7438,
+  "identifica_cliente": 0.7192,
+  "empatia": 0.6188,
+  "mais_ajuda": 0.8518,
+  "problema": 0.7393
  }
 }

@@ -2,7 +2,7 @@
 
 uv run python evals/calibrar.py zeroshot|llm [humana|limpo|telefone]
 
-O padrão é telefone, porque é nele que o sistema trabalha. Corte ajustado em áudio limpo deixa mais itens para revisão.
+Os cortes publicados vêm do áudio limpo. Ajustados no telefone, trocam alarme falso por falha perdida (ver README).
 """
 
 import json
@@ -15,7 +15,7 @@ from auditor.calibragem import ajustar
 
 
 def main() -> None:
-    metodo, fonte = sys.argv[1], sys.argv[2] if len(sys.argv) > 2 else "telefone"
+    metodo, fonte = sys.argv[1], sys.argv[2] if len(sys.argv) > 2 else "limpo"
     reais = dados.rotulos("dev")
     novos = ajustar([(r["notas"], reais[i]) for i, r in checklist.notas(metodo, "dev", fonte).items()])
     arquivo = dados.RAIZ / "src" / "auditor" / "cortes.json"

@@ -1,0 +1,90 @@
+{
+ "metodo": "regra",
+ "parte": "teste2",
+ "fonte": "humana",
+ "ligacoes": 55,
+ "itens": {
+  "empresa": {
+   "falhas": 6,
+   "apontadas": 14,
+   "achadas": 4,
+   "precisao": 0.286,
+   "cobertura": 0.667,
+   "acerto": 0.782
+  },
+  "nome": {
+   "falhas": 15,
+   "apontadas": 19,
+   "achadas": 15,
+   "precisao": 0.789,
+   "cobertura": 1.0,
+   "acerto": 0.927
+  },
+  "oferece_ajuda": {
+   "falhas": 6,
+   "apontadas": 9,
+   "achadas": 6,
+   "precisao": 0.667,
+   "cobertura": 1.0,
+   "acerto": 0.945
+  },
+  "identifica_cliente": {
+   "falhas": 11,
+   "apontadas": 9,
+   "achadas": 6,
+   "precisao": 0.667,
+   "cobertura": 0.545,
+   "acerto": 0.855
+  },
+  "empatia": {
+   "falhas": 4,
+   "apontadas": 8,
+   "achadas": 3,
+   "precisao": 0.375,
+   "cobertura": 0.75,
+   "acerto": 0.618
+  },
+  "proximo_passo": {
+   "falhas": 1,
+   "apontadas": 4,
+   "achadas": 1,
+   "precisao": 0.25,
+   "cobertura": 1.0,
+   "acerto": 0.945
+  },
+  "mais_ajuda": {
+   "falhas": 25,
+   "apontadas": 27,
+   "achadas": 23,
+   "precisao": 0.852,
+   "cobertura": 0.92,
+   "acerto": 0.891
+  },
+  "despedida": {
+   "falhas": 3,
+   "apontadas": 2,
+   "achadas": 2,
+   "precisao": 1.0,
+   "cobertura": 0.667,
+   "acerto": 0.982
+  }
+ },
+ "total": {
+  "falhas": 71,
+  "apontadas": 92,
+  "achadas": 60,
+  "precisao": 0.652,
+  "cobertura": 0.845,
+  "acerto": 0.868
+ },
+ "ic95": {
+  "precisao": [
+   0.556,
+   0.747
+  ],
+  "cobertura": [
+   0.746,
+   0.937
+  ]
+ }
+}
