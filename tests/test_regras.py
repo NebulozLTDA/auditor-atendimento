@@ -73,3 +73,47 @@ def test_ligacao_vazia():
 
 def test_limpar_tira_hesitacao_e_palavra_cortada():
     assert limpar("(Uh) well (um,) I c~ can (ah) help .") == "well I can help."
+
+
+@pytest.mark.parametrize(
+    "abertura",
+    [
+        "Thank you for calling Acme Tools. How can I help you?",
+        "recalling acme tools, how can I help you?",  # o telefone engoliu o "thank you" e a maiúscula
+        "you for calling to uh acme tools. My name is Kelly.",
+        "You're fruit to Acme power, Keely speaking.",
+        "Good morning, this is Ticketmaster. My name is Caris.",
+        "Okay, this is a hotel star. How can we help you?",
+        "Aventura apartments, how can it help you?",
+        "Good morning, accent insurance, needs speaking, how can I help you today?",
+    ],
+)
+def test_empresa_com_transcricao_ruim(abertura):
+    assert julgar(ligacao("A: " + abertura))["empresa"].valor == "sim"
+
+
+def test_empresa_cortada_entre_duas_falas():
+    r = julgar(ligacao("A: Hello, ma'am. Uh thank you for calling to", "C: Hi.", "A: uh A C M E Bank. How can I help you?"))
+    assert (r["empresa"].valor, r["empresa"].prova) == ("sim", 2)
+
+
+@pytest.mark.parametrize(
+    "abertura",
+    [
+        "Hi there, how can I help you?",
+        "Good morning to you, how may I help you?",
+        "Thank you for calling, how can I help?",
+        "Thank you for calling us today. How can I help?",
+        "Thanks for calling back. How can I help?",
+        "I see you're calling about your order. How can I help?",
+        "Hello, this is Kelly. How can I help you?",
+        "Good morning, Sarah speaking, how can I help?",
+        "Yes ma'am, of course. How can I help you today?",
+        "I'm happy to help. How can I assist you?",
+        "Hello, good afternoon, sir. How can I help you?",
+        "Hello, Kelly. How can I help you?",  # uma palavra só não basta: é o nome do cliente
+        "This is the end, right. How can I help you?",
+    ],
+)
+def test_abertura_sem_empresa(abertura):
+    assert julgar(ligacao("A: " + abertura))["empresa"].valor == "nao"

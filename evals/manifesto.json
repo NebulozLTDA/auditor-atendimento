@@ -1006,5 +1006,665 @@
    "atendente": 1,
    "cliente": 2
   }
+ },
+ {
+  "parte": "teste2",
+  "id": "en_AU_Entertainment_1592670",
+  "sotaque": "en-AU",
+  "dominio": "entertainment",
+  "duracao": 914.13,
+  "atendente": "speaker_en_au_female_1",
+  "canais": {
+   "atendente": 1,
+   "cliente": 2
+  }
+ },
+ {
+  "parte": "teste2",
+  "id": "en_AU_Health_1591532",
+  "sotaque": "en-AU",
+  "dominio": "health",
+  "duracao": 628.122,
+  "atendente": "speaker_en_au_male_1",
+  "canais": {
+   "atendente": 1,
+   "cliente": 2
+  }
+ },
+ {
+  "parte": "teste2",
+  "id": "en_AU_Health_1593611",
+  "sotaque": "en-AU",
+  "dominio": "health",
+  "duracao": 562.108,
+  "atendente": "speaker_en_au_female_6",
+  "canais": {
+   "atendente": 1,
+   "cliente": 2
+  }
+ },
+ {
+  "parte": "teste2",
+  "id": "en_AU_Hospitality_1585411",
+  "sotaque": "en-AU",
+  "dominio": "hospitality",
+  "duracao": 795.938,
+  "atendente": "speaker_en_au_male_2",
+  "canais": {
+   "atendente": 1,
+   "cliente": 2
+  }
+ },
+ {
+  "parte": "teste2",
+  "id": "en_CA_Hospitality_1592211",
+  "sotaque": "en-CA",
+  "dominio": "hospitality",
+  "duracao": 557.619,
+  "atendente": "speaker_en_ca_male_3",
+  "canais": {
+   "atendente": 1,
+   "cliente": 2
+  }
+ },
+ {
+  "parte": "teste2",
+  "id": "en_CA_Insurance_1587317",
+  "sotaque": "en-CA",
+  "dominio": "insurance",
+  "duracao": 627.985,
+  "atendente": "speaker_en_ca_female_3",
+  "canais": {
+   "atendente": 1,
+   "cliente": 2
+  }
+ },
+ {
+  "parte": "teste2",
+  "id": "en_CA_Technology_1588727",
+  "sotaque": "en-CA",
+  "dominio": "technology",
+  "duracao": 628.581,
+  "atendente": "speaker_en_ca_female_4",
+  "canais": {
+   "atendente": 1,
+   "cliente": 2
+  }
+ },
+ {
+  "parte": "teste2",
+  "id": "en_CA_Travel_1590991",
+  "sotaque": "en-CA",
+  "dominio": "travel",
+  "duracao": 632.723,
+  "atendente": "speaker_en_ca_female_1",
+  "canais": {
+   "atendente": 1,
+   "cliente": 2
+  }
+ },
+ {
+  "parte": "teste2",
+  "id": "en_CN_Agriculture_1581912",
+  "sotaque": "en-CN",
+  "dominio": "agriculture",
+  "duracao": 424.114,
+  "atendente": "speaker_en_cn_female_2",
+  "canais": {
+   "atendente": 1,
+   "cliente": 2
+  }
+ },
+ {
+  "parte": "teste2",
+  "id": "en_CN_Agriculture_1589516",
+  "sotaque": "en-CN",
+  "dominio": "agriculture",
+  "duracao": 435.974,
+  "atendente": "speaker_en_cn_female_4",
+  "canais": {
+   "atendente": 1,
+   "cliente": 2
+  }
+ },
+ {
+  "parte": "teste2",
+  "id": "en_CN_DeliveryService_1586196",
+  "sotaque": "en-CN",
+  "dominio": "deliveryservice",
+  "duracao": 266.408,
+  "atendente": "speaker_en_cn_female_3",
+  "canais": {
+   "atendente": 1,
+   "cliente": 2
+  }
+ },
+ {
+  "parte": "teste2",
+  "id": "en_GB_Aviation_1582397",
+  "sotaque": "en-GB",
+  "dominio": "aviation",
+  "duracao": 640.624,
+  "atendente": "speaker_en_gb_female_7",
+  "canais": {
+   "atendente": 2,
+   "cliente": 1
+  }
+ },
+ {
+  "parte": "teste2",
+  "id": "en_GB_Food_1582215",
+  "sotaque": "en-GB",
+  "dominio": "food",
+  "duracao": 531.01,
+  "atendente": "speaker_en_gb_female_2",
+  "canais": {
+   "atendente": 1,
+   "cliente": 2
+  }
+ },
+ {
+  "parte": "teste2",
+  "id": "en_GB_Food_1585684",
+  "sotaque": "en-GB",
+  "dominio": "food",
+  "duracao": 660.784,
+  "atendente": "speaker_en_gb_male_1",
+  "canais": {
+   "atendente": 1,
+   "cliente": 2
+  }
+ },
+ {
+  "parte": "teste2",
+  "id": "en_GB_Retail_1582391",
+  "sotaque": "en-GB",
+  "dominio": "retail",
+  "duracao": 611.108,
+  "atendente": "speaker_en_gb_female_1",
+  "canais": {
+   "atendente": 2,
+   "cliente": 1
+  }
+ },
+ {
+  "parte": "teste2",
+  "id": "en_GB_SCT_DeliveryService_1593485",
+  "sotaque": "en-GB_SCT",
+  "dominio": "deliveryservice",
+  "duracao": 880.504,
+  "atendente": "speaker_en_gb_sct_female_6",
+  "canais": {
+   "atendente": 1,
+   "cliente": 2
+  }
+ },
+ {
+  "parte": "teste2",
+  "id": "en_GB_SCT_Entertainment_1589783",
+  "sotaque": "en-GB_SCT",
+  "dominio": "entertainment",
+  "duracao": 767.671,
+  "atendente": "speaker_en_gb_sct_male_1",
+  "canais": {
+   "atendente": 1,
+   "cliente": 2
+  }
+ },
+ {
+  "parte": "teste2",
+  "id": "en_GB_SCT_Health_1593701",
+  "sotaque": "en-GB_SCT",
+  "dominio": "health",
+  "duracao": 439.734,
+  "atendente": "speaker_en_gb_sct_female_4",
+  "canais": {
+   "atendente": 1,
+   "cliente": 2
+  }
+ },
+ {
+  "parte": "teste2",
+  "id": "en_GB_SCT_Retail_1593212",
+  "sotaque": "en-GB_SCT",
+  "dominio": "retail",
+  "duracao": 402.516,
+  "atendente": "speaker_en_gb_sct_female_1",
+  "canais": {
+   "atendente": 1,
+   "cliente": 2
+  }
+ },
+ {
+  "parte": "teste2",
+  "id": "en_GB_WLS_Energy_1581859",
+  "sotaque": "en-GB_WLS",
+  "dominio": "energy",
+  "duracao": 612.983,
+  "atendente": "speaker_en_gb_wls_female_1",
+  "canais": {
+   "atendente": 1,
+   "cliente": 2
+  }
+ },
+ {
+  "parte": "teste2",
+  "id": "en_GB_WLS_Energy_1593355",
+  "sotaque": "en-GB_WLS",
+  "dominio": "energy",
+  "duracao": 582.36,
+  "atendente": "speaker_en_gb_wls_male_4",
+  "canais": {
+   "atendente": 2,
+   "cliente": 1
+  }
+ },
+ {
+  "parte": "teste2",
+  "id": "en_GB_WLS_Food_1593283",
+  "sotaque": "en-GB_WLS",
+  "dominio": "food",
+  "duracao": 861.8,
+  "atendente": "speaker_en_gb_wls_female_4",
+  "canais": {
+   "atendente": 1,
+   "cliente": 2
+  }
+ },
+ {
+  "parte": "teste2",
+  "id": "en_GB_WLS_Technology_1593486",
+  "sotaque": "en-GB_WLS",
+  "dominio": "technology",
+  "duracao": 679.857,
+  "atendente": "speaker_en_gb_wls_female_5",
+  "canais": {
+   "atendente": 1,
+   "cliente": 2
+  }
+ },
+ {
+  "parte": "teste2",
+  "id": "en_IE_Finance_1586671",
+  "sotaque": "en-IE",
+  "dominio": "finance",
+  "duracao": 918.262,
+  "atendente": "speaker_en_ie_male_2",
+  "canais": {
+   "atendente": 1,
+   "cliente": 2
+  }
+ },
+ {
+  "parte": "teste2",
+  "id": "en_IE_Finance_1592983",
+  "sotaque": "en-IE",
+  "dominio": "finance",
+  "duracao": 902.252,
+  "atendente": "speaker_en_ie_female_1",
+  "canais": {
+   "atendente": 1,
+   "cliente": 2
+  }
+ },
+ {
+  "parte": "teste2",
+  "id": "en_IE_Insurance_1586851",
+  "sotaque": "en-IE",
+  "dominio": "insurance",
+  "duracao": 612.263,
+  "atendente": "speaker_en_ie_male_1",
+  "canais": {
+   "atendente": 1,
+   "cliente": 2
+  }
+ },
+ {
+  "parte": "teste2",
+  "id": "en_IE_Telecom_1588826",
+  "sotaque": "en-IE",
+  "dominio": "telecom",
+  "duracao": 678.296,
+  "atendente": "speaker_en_ie_male_3",
+  "canais": {
+   "atendente": 1,
+   "cliente": 2
+  }
+ },
+ {
+  "parte": "teste2",
+  "id": "en_IN_Agriculture_002_20250917",
+  "sotaque": "en-IN",
+  "dominio": "agriculture",
+  "duracao": 508.373,
+  "atendente": "speaker_en_in_female_5",
+  "canais": {
+   "atendente": 1,
+   "cliente": 2
+  }
+ },
+ {
+  "parte": "teste2",
+  "id": "en_IN_Insurance_004_20250916",
+  "sotaque": "en-IN",
+  "dominio": "insurance",
+  "duracao": 584.416,
+  "atendente": "speaker_en_in_male_4",
+  "canais": {
+   "atendente": 2,
+   "cliente": 1
+  }
+ },
+ {
+  "parte": "teste2",
+  "id": "en_IN_Retail_001_20250921",
+  "sotaque": "en-IN",
+  "dominio": "retail",
+  "duracao": 497.643,
+  "atendente": "speaker_en_in_female_1",
+  "canais": {
+   "atendente": 1,
+   "cliente": 2
+  }
+ },
+ {
+  "parte": "teste2",
+  "id": "en_IN_Retail_005_20250928",
+  "sotaque": "en-IN",
+  "dominio": "retail",
+  "duracao": 590.848,
+  "atendente": "speaker_en_in_female_2",
+  "canais": {
+   "atendente": 1,
+   "cliente": 2
+  }
+ },
+ {
+  "parte": "teste2",
+  "id": "en_MX_Energy_1589202",
+  "sotaque": "en-MX",
+  "dominio": "energy",
+  "duracao": 490.571,
+  "atendente": "speaker_en_mx_male_1",
+  "canais": {
+   "atendente": 1,
+   "cliente": 2
+  }
+ },
+ {
+  "parte": "teste2",
+  "id": "en_MX_Health_1586737",
+  "sotaque": "en-MX",
+  "dominio": "health",
+  "duracao": 652.813,
+  "atendente": "speaker_en_mx_male_3",
+  "canais": {
+   "atendente": 1,
+   "cliente": 2
+  }
+ },
+ {
+  "parte": "teste2",
+  "id": "en_MX_Hospitality_1587300",
+  "sotaque": "en-MX",
+  "dominio": "hospitality",
+  "duracao": 895.461,
+  "atendente": "speaker_en_mx_female_2",
+  "canais": {
+   "atendente": 1,
+   "cliente": 2
+  }
+ },
+ {
+  "parte": "teste2",
+  "id": "en_MX_Travel_1587200",
+  "sotaque": "en-MX",
+  "dominio": "travel",
+  "duracao": 833.807,
+  "atendente": "speaker_en_mx_male_2",
+  "canais": {
+   "atendente": 1,
+   "cliente": 2
+  }
+ },
+ {
+  "parte": "teste2",
+  "id": "en_SG_DeliveryService_1586859",
+  "sotaque": "en-SG",
+  "dominio": "deliveryservice",
+  "duracao": 623.992,
+  "atendente": "speaker_en_sg_female_1",
+  "canais": {
+   "atendente": 1,
+   "cliente": 2
+  }
+ },
+ {
+  "parte": "teste2",
+  "id": "en_SG_Food_1586744",
+  "sotaque": "en-SG",
+  "dominio": "food",
+  "duracao": 898.0,
+  "atendente": "speaker_en_sg_female_3",
+  "canais": {
+   "atendente": 1,
+   "cliente": 2
+  }
+ },
+ {
+  "parte": "teste2",
+  "id": "en_SG_Health_1588795",
+  "sotaque": "en-SG",
+  "dominio": "health",
+  "duracao": 330.774,
+  "atendente": "speaker_en_sg_female_4",
+  "canais": {
+   "atendente": 1,
+   "cliente": 2
+  }
+ },
+ {
+  "parte": "teste2",
+  "id": "en_SG_Hospitality_1592414",
+  "sotaque": "en-SG",
+  "dominio": "hospitality",
+  "duracao": 479.641,
+  "atendente": "speaker_en_sg_female_2",
+  "canais": {
+   "atendente": 1,
+   "cliente": 2
+  }
+ },
+ {
+  "parte": "teste2",
+  "id": "en_US_Aave_Banking_1591583",
+  "sotaque": "en-US_Aave",
+  "dominio": "banking",
+  "duracao": 916.214,
+  "atendente": "speaker_en_us_aave_female_1",
+  "canais": {
+   "atendente": 1,
+   "cliente": 2
+  }
+ },
+ {
+  "parte": "teste2",
+  "id": "en_US_Aave_DeliveryService_1588843",
+  "sotaque": "en-US_Aave",
+  "dominio": "deliveryservice",
+  "duracao": 469.145,
+  "atendente": "speaker_en_us_aave_male_1",
+  "canais": {
+   "atendente": 1,
+   "cliente": 2
+  }
+ },
+ {
+  "parte": "teste2",
+  "id": "en_US_Aave_Insurance_1591925",
+  "sotaque": "en-US_Aave",
+  "dominio": "insurance",
+  "duracao": 883.227,
+  "atendente": "speaker_en_us_aave_female_8",
+  "canais": {
+   "atendente": 1,
+   "cliente": 2
+  }
+ },
+ {
+  "parte": "teste2",
+  "id": "en_US_Aave_Retail_1593236",
+  "sotaque": "en-US_Aave",
+  "dominio": "retail",
+  "duracao": 834.427,
+  "atendente": "speaker_en_us_aave_female_6",
+  "canais": {
+   "atendente": 1,
+   "cliente": 2
+  }
+ },
+ {
+  "parte": "teste2",
+  "id": "en_US_General_Aviation_1587137",
+  "sotaque": "en-US_General",
+  "dominio": "aviation",
+  "duracao": 473.06,
+  "atendente": "speaker_en_us_general_female_3",
+  "canais": {
+   "atendente": 1,
+   "cliente": 2
+  }
+ },
+ {
+  "parte": "teste2",
+  "id": "en_US_General_Energy_1586896",
+  "sotaque": "en-US_General",
+  "dominio": "energy",
+  "duracao": 594.812,
+  "atendente": "speaker_en_us_general_female_2",
+  "canais": {
+   "atendente": 1,
+   "cliente": 2
+  }
+ },
+ {
+  "parte": "teste2",
+  "id": "en_US_General_Telecom_1586751",
+  "sotaque": "en-US_General",
+  "dominio": "telecom",
+  "duracao": 374.439,
+  "atendente": "speaker_en_us_general_male_4",
+  "canais": {
+   "atendente": 1,
+   "cliente": 2
+  }
+ },
+ {
+  "parte": "teste2",
+  "id": "en_US_General_Travel_1586358",
+  "sotaque": "en-US_General",
+  "dominio": "travel",
+  "duracao": 604.403,
+  "atendente": "speaker_en_us_general_female_5",
+  "canais": {
+   "atendente": 2,
+   "cliente": 1
+  }
+ },
+ {
+  "parte": "teste2",
+  "id": "en_US_Southern_Aviation_1589010",
+  "sotaque": "en-US_Southern",
+  "dominio": "aviation",
+  "duracao": 1033.933,
+  "atendente": "speaker_en_us_southern_female_3",
+  "canais": {
+   "atendente": 1,
+   "cliente": 2
+  }
+ },
+ {
+  "parte": "teste2",
+  "id": "en_US_Southern_Banking_1587833",
+  "sotaque": "en-US_Southern",
+  "dominio": "banking",
+  "duracao": 388.131,
+  "atendente": "speaker_en_us_southern_female_1",
+  "canais": {
+   "atendente": 1,
+   "cliente": 2
+  }
+ },
+ {
+  "parte": "teste2",
+  "id": "en_US_Southern_Hospitality_1588844",
+  "sotaque": "en-US_Southern",
+  "dominio": "hospitality",
+  "duracao": 447.101,
+  "atendente": "speaker_en_us_southern_female_4",
+  "canais": {
+   "atendente": 1,
+   "cliente": 2
+  }
+ },
+ {
+  "parte": "teste2",
+  "id": "en_US_Southern_Retail_1592959",
+  "sotaque": "en-US_Southern",
+  "dominio": "retail",
+  "duracao": 729.833,
+  "atendente": "speaker_en_us_southern_female_2",
+  "canais": {
+   "atendente": 1,
+   "cliente": 2
+  }
+ },
+ {
+  "parte": "teste2",
+  "id": "en_ZA_Energy_1589101",
+  "sotaque": "en-ZA",
+  "dominio": "energy",
+  "duracao": 587.798,
+  "atendente": "speaker_en_za_female_11",
+  "canais": {
+   "atendente": 1,
+   "cliente": 2
+  }
+ },
+ {
+  "parte": "teste2",
+  "id": "en_ZA_Entertainment_1588139",
+  "sotaque": "en-ZA",
+  "dominio": "entertainment",
+  "duracao": 456.526,
+  "atendente": "speaker_en_za_female_12",
+  "canais": {
+   "atendente": 2,
+   "cliente": 1
+  }
+ },
+ {
+  "parte": "teste2",
+  "id": "en_ZA_Health_1582398",
+  "sotaque": "en-ZA",
+  "dominio": "health",
+  "duracao": 319.875,
+  "atendente": "speaker_en_za_female_7",
+  "canais": {
+   "atendente": 1,
+   "cliente": 2
+  }
+ },
+ {
+  "parte": "teste2",
+  "id": "en_ZA_Travel_1588052",
+  "sotaque": "en-ZA",
+  "dominio": "travel",
+  "duracao": 786.075,
+  "atendente": "speaker_en_za_female_10",
+  "canais": {
+   "atendente": 2,
+   "cliente": 1
+  }
  }
 ]
