@@ -32,8 +32,9 @@ para uma loja e compra uma jaqueta. Aperte o play ou clique em qualquer fala.</p
 <ul><li><strong>Falhou:</strong> os dois leitores, uma regra e um LLM, concordam que o atendente não fez.</li>
 <li><strong>Revisar:</strong> os leitores discordam, e uma pessoa decide. Nos três casos desta ligação, um deles estava errado:
 a regra em um, o LLM em dois.</li></ul>
-<p>Nesta ligação, nenhum veredito automático saiu errado. No teste completo, com 56 ligações,
-<a href="{CODIGO}#resultados">um em cada dez estava errado</a>. A transcrição está como o modelo a fez, com os erros dele.</p>
+<p>Nesta ligação, nenhum veredito automático saiu errado. Nos testes, com 111 ligações,
+<a href="{CODIGO}#resultados">mais de um em cada dez estava errado</a>. A transcrição está como o modelo a fez,
+com os erros dele.</p>
 <p lang="en" class="leve">The call is in English and the report is in Portuguese.
 <a href="{CODIGO}/blob/main/README.en.md">Read about the project in English</a>.</p></div>"""
 

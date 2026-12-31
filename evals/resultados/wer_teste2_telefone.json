@@ -1,0 +1,27 @@
+{
+ "parte": "teste2",
+ "condicao": "telefone",
+ "ligacoes": 55,
+ "palavras": 79468,
+ "wer": 0.1331,
+ "ic95": [
+  0.1123,
+  0.155
+ ],
+ "por_sotaque": {
+  "en-US_General": 0.0568,
+  "en-CA": 0.0593,
+  "en-AU": 0.0735,
+  "en-US_Aave": 0.0924,
+  "en-IE": 0.0977,
+  "en-ZA": 0.1343,
+  "en-GB": 0.1362,
+  "en-US_Southern": 0.139,
+  "en-CN": 0.1546,
+  "en-GB_SCT": 0.166,
+  "en-GB_WLS": 0.1664,
+  "en-MX": 0.1798,
+  "en-IN": 0.1934,
+  "en-SG": 0.2789
+ }
+}

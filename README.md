@@ -14,39 +14,40 @@ Roda inteiro em CPU, com modelos abertos. A gravação não sai da máquina.
 
 ## Resultados
 
-56 ligações de teste em inglês (10,1 h, 14 sotaques, 56 atendentes), sem ajustes feitos sobre elas. As ligações são
-encenadas, com fala espontânea. "Telefone" é o mesmo áudio passado por banda de 300 a 3400 Hz,
+111 ligações de teste em inglês (19,7 h, 14 sotaques, 62 atendentes), sem ajustes feitos sobre elas. São dois conjuntos: 56
+do teste original e 55 sorteadas depois, para medir uma mudança na regra. As ligações são encenadas, com fala espontânea. "Telefone" é o mesmo áudio passado por banda de 300 a 3400 Hz,
 8 kHz e mu-law, o que a rede telefônica faz. Máquina: 4 núcleos, sem GPU.
 
 ### Quanto da auditoria pode ser automática
 
-448 vereditos (56 ligações, 8 itens), a partir do áudio de telefone:
+888 vereditos (111 ligações, 8 itens), a partir do áudio de telefone. IC 95% entre parênteses:
 
-| | |
-|---|---|
-| Vereditos automáticos | 77,0% |
-| Acerto dos automáticos | 90,7% (87,2 a 94,0) |
-| Falhas apontadas sozinhas | 72 de 96 |
-| Falhas mandadas para revisão | 18 de 96 |
-| **Falhas que passaram** | **6 de 96** |
-| Alarmes falsos | 22 |
+| | Teste original (56) | Ligações novas (55) |
+|---|---|---|
+| Vereditos automáticos | 77,7% | 77,5% |
+| Acerto dos automáticos | 90,8% (87,6 a 93,9) | 87,7% (83,9 a 91,6) |
+| Falhas apontadas sozinhas | 72 de 96 | 54 de 71 |
+| Falhas mandadas para revisão | 17 de 96 | 14 de 71 |
+| **Falhas que passaram** | **7 de 96** | **3 de 71** |
+| Alarmes falsos | 21 | 36 |
 
-Uma pessoa revisa 103 itens, em vez de 448, e 90 das 96 falhas chegam até ela ou são apontadas. **Um em cada dez vereditos
-automáticos ainda está errado**, então a ficha serve para orientar o supervisor, não para punir sozinha.
+Nos dois conjuntos juntos, uma pessoa revisa 199 itens, em vez de 888, e 157 das 167 falhas chegam até ela ou são apontadas.
+**Mais de um em cada dez vereditos automáticos ainda está errado** (74 de 689), então a ficha serve para orientar o
+supervisor, não para punir sozinha.
 
-Nas 28 ligações de ajuste, com áudio original, o acerto era de 96,3%. Parte da queda é o telefone, parte é que os cortes
+Nas 28 ligações de ajuste, com áudio original, o acerto era de 96,9%. Parte da queda é o telefone, parte é que os cortes
 foram ajustados naquelas ligações.
 
 ### Quanto a transcrição automática custa
 
-O checklist só com a regra (expressões regulares), nas mesmas ligações, mudando a transcrição que ela lê. Há 96 falhas de
+O checklist só com a regra (expressões regulares), nas 56 ligações do teste original, mudando a transcrição que ela lê. Há 96 falhas de
 atendimento para achar. IC 95% entre parênteses.
 
 | Transcrição | Falhas achadas | Precisão | Alarmes falsos |
 |---|---|---|---|
-| Humana | 84 de 96 | 0,75 (0,67 a 0,83) | 28 |
-| Automática, áudio original | 84 de 96 | 0,67 (0,59 a 0,75) | 42 |
-| Automática, telefone | 85 de 96 | 0,64 (0,56 a 0,73) | 47 |
+| Humana | 84 de 96 | 0,76 (0,68 a 0,85) | 26 |
+| Automática, áudio original | 83 de 96 | 0,69 (0,60 a 0,78) | 38 |
+| Automática, telefone | 84 de 96 | 0,66 (0,58 a 0,76) | 43 |
 
 **Transcrever mal não esconde falhas, inventa.** Quando o modelo erra o nome da empresa ou engole a saudação, a regra não
 encontra a prova e acusa o atendente. Quem audita com transcrição automática sem revisão pune gente que cumpriu o roteiro.
@@ -55,11 +56,31 @@ O segundo leitor corta esses alarmes. No áudio de telefone:
 
 | Quem julga | Falhas achadas | Alarmes falsos | Falhas perdidas |
 |---|---|---|---|
-| Só a regra | 85 de 96 | 47 | 11 |
+| Só a regra | 84 de 96 | 43 | 12 |
 | Só o LLM (Qwen3.5 2B) | 77 de 96 | 73 | 19 |
-| Os dois, com revisão na dúvida | 72 de 96, mais 18 em revisão | 22 | 6 |
+| Os dois, com revisão na dúvida | 72 de 96, mais 17 em revisão | 21 | 7 |
 
 O LLM sozinho é o pior dos três. Ele vale como segunda opinião porque erra em lugares diferentes da regra.
+
+### Duas tentativas de acusar menos
+
+Em 31/12/2026, olhando as 28 ligações de ajuste em áudio de telefone, fiz duas mudanças. Fechei as duas antes de rotular as
+55 ligações novas. Resultado nas 111 ligações de teste, com uma mudança somada à outra:
+
+| | Antes | Regra nova | Regra nova e cortes de telefone |
+|---|---|---|---|
+| Vereditos automáticos | 681 | 689 | 690 |
+| Automáticos certos | 607 | 615 | 623 |
+| Alarmes falsos | 58 | 57 | 45 |
+| Falhas apontadas sozinhas | 126 | 126 | 115 |
+| Falhas que passaram | 9 | 10 | 13 |
+
+- **Nome da empresa, adotada.** "Thank you for calling Motel Six" virou "recalling motel sick" na transcrição, e a regra não
+  achava o nome. Agora ela o aceita, mesmo errado, se estiver no lugar certo da saudação. Oito itens saíram da revisão com a
+  resposta certa, e uma falha a mais passou. Os alarmes quase não mudaram, embora nas ligações de ajuste caíssem de 9 para 4.
+- **Cortes do LLM ajustados no telefone, descartada.** No ajuste, validando uma ligação de cada vez, os vereditos automáticos
+  iam de 72% para 79%. No teste, esse ganho sumiu. O que sobra é uma troca: 12 acusações injustas a menos por 11 falhas
+  apontadas a menos, 3 delas perdidas de vez.
 
 ### Transcrição
 
@@ -103,7 +124,7 @@ gravação em 2 canais ──> detector de voz ──> tempos
 |---|---|---|
 | Transcrição | `transcricao.py` | Um canal por pessoa, como a central telefônica grava. Dispensa adivinhar quem falou e preserva a interrupção. |
 | Tempos | `tempo.py` | Interrupção só conta se os dois seguem falando juntos por 0,8 s. "Aham" não é interrupção. |
-| Regra | `regras.py` | Lê só o trecho da ligação em que o item vale: saudação no começo, despedida no fim. |
+| Regra | `regras.py` | Lê só o trecho da ligação em que o item vale: saudação no começo, despedida no fim. Na saudação, a posição vale mais que a grafia, porque o telefone deforma os nomes. |
 | LLM | `llm.py` | Primeiro aponta a fala, depois julga só ela. A fala é escolhida entre números válidos, então a prova sempre existe. |
 | Calibragem | `calibragem.py` | Qwen3.5 2B diz "sim" para quase tudo: falha clara recebe nota acima de 0,6. A ordem das notas é boa, então cada item tem seu corte, ajustado fora do teste. |
 | Ficha | `relatorio.py` | HTML num arquivo só. Clicar no item leva à fala e toca o áudio. |
@@ -149,7 +170,7 @@ uv run auditor ligacao.wav --atendente 1
 ```
 
 **A instalação também mexe no veredito.** As duas arredondam diferente, e isso move as notas do LLM. Os números deste README
-são da versão compilada. Em 6 ligações de ajuste, 3 dos
+são da versão compilada; as 55 ligações novas passaram por outra máquina, com outra compilação. Em 6 ligações de ajuste, 3 dos
 48 pareceres do LLM mudaram de uma para a outra. Se a decisão importa, refaça os cortes na máquina que vai rodar, com
 `evals/calibrar.py`.
 
@@ -162,14 +183,16 @@ uv run python evals/transcrever.py telefone teste
 uv run python evals/wer.py teste telefone
 uv run python evals/tempos.py teste telefone
 uv run python evals/checklist.py regra teste telefone
-uv run python evals/triagem.py llm teste telefone
+uv run python evals/triagem.py llm teste telefone   # troque teste por teste2 para as ligações novas
 uv run python evals/portugues.py parakeet
 uv run python evals/velocidade.py
 uv run pytest
 ```
 
-- 28 ligações formam o conjunto `dev`, o único usado para escrever as regras e ajustar os cortes. Nenhum atendente aparece
-  nos dois conjuntos.
+- 28 ligações formam o conjunto `dev`, o único usado para escrever as regras e ajustar os cortes. Nenhum atendente dele
+  aparece nos conjuntos de teste.
+- `teste2` são as 55 ligações novas. 49 dos 55 atendentes já estavam no `teste`, com outras ligações, porque o conjunto de
+  dados quase não tem atendentes inéditos.
 - Os números medidos ficam em `evals/resultados/`.
 
 ### Proteção contra piora
@@ -192,9 +215,9 @@ transcrição, nos tempos ou no LLM continua pedindo os comandos acima, rodados 
 - **O checklist só foi medido em inglês**, e a regra só lê inglês. Não achei gravação pública de call center brasileiro.
   Em português, só a transcrição foi testada, com frases lidas em voz alta, que são mais fáceis que uma ligação.
 - **Os rótulos são de IA, não de gente.** Modelos leram as transcrições humanas com o guia `evals/CRITERIOS.md`. Um segundo
-  modelo refez 28 das 56 ligações de teste e concordou em 96% ou mais de cada item. Os dois podem errar do mesmo jeito.
+  modelo refez 56 das 111 ligações de teste e concordou em 93% ou mais de cada item. Os dois podem errar do mesmo jeito.
 - As ligações são encenadas. Cliente de verdade fala por cima, com barulho e raiva.
-- Alguns itens têm poucas falhas no teste (empatia 4, despedida 4, próximo passo 5). O total é mais confiável que cada item.
+- Alguns itens têm poucas falhas no teste (empatia 8, despedida 7, próximo passo 6). O total é mais confiável que cada item.
 - Um nono item, "confirma o entendimento", saiu antes de qualquer medição: os rotuladores deram "sim" em 78 de 84 ligações e
   não concordaram nas exceções.
 - O telefone é simulado. Perda de pacote e eco ficaram de fora.

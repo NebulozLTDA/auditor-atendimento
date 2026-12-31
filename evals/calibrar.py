@@ -1,6 +1,8 @@
 """Ajusta os cortes por item nas ligações de dev e grava em src/auditor/cortes.json.
 
-uv run python evals/calibrar.py zeroshot|llm [humana|limpo]
+uv run python evals/calibrar.py zeroshot|llm [humana|limpo|telefone]
+
+Os cortes publicados vêm do áudio limpo. Ajustados no telefone, trocam alarme falso por falha perdida (ver README).
 """
 
 import json

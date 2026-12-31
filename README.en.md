@@ -21,39 +21,40 @@ politely.
 
 ## Results
 
-56 test calls in English (10.1 h, 14 accents, 56 agents), with no tuning done on them. The calls are staged, with spontaneous
-speech. "Telephone" is the same audio passed through a 300 to 3400 Hz band, 8 kHz and mu-law, which is what the telephone
+111 test calls in English (19.7 h, 14 accents, 62 agents), with no tuning done on them. They come in two sets: 56 from the
+original test and 55 drawn later, to measure a change to the rule. The calls are staged, with spontaneous speech. "Telephone" is the same audio passed through a 300 to 3400 Hz band, 8 kHz and mu-law, which is what the telephone
 network does. Machine: 4 cores, no GPU.
 
 ### How much of the audit can be automatic
 
-448 verdicts (56 calls, 8 items), from telephone audio:
+888 verdicts (111 calls, 8 items), from telephone audio. 95% CI in parentheses:
 
-| | |
-|---|---|
-| Automatic verdicts | 77.0% |
-| Accuracy of the automatic ones | 90.7% (87.2 to 94.0) |
-| Failures flagged automatically | 72 of 96 |
-| Failures sent to review | 18 of 96 |
-| **Failures missed** | **6 of 96** |
-| False alarms | 22 |
+| | Original test (56) | New calls (55) |
+|---|---|---|
+| Automatic verdicts | 77.7% | 77.5% |
+| Accuracy of the automatic ones | 90.8% (87.6 to 93.9) | 87.7% (83.9 to 91.6) |
+| Failures flagged automatically | 72 of 96 | 54 of 71 |
+| Failures sent to review | 17 of 96 | 14 of 71 |
+| **Failures missed** | **7 of 96** | **3 of 71** |
+| False alarms | 21 | 36 |
 
-A person reviews 103 items instead of 448, and 90 of the 96 failures reach them or are flagged. **One in ten automatic verdicts
-is still wrong**, so the report is there to guide the supervisor, not to punish on its own.
+Over both sets, a person reviews 199 items instead of 888, and 157 of the 167 failures reach them or are flagged. **More than
+one in ten automatic verdicts is still wrong** (74 of 689), so the report is there to guide the supervisor, not to punish on
+its own.
 
-On the 28 tuning calls, with the original audio, accuracy was 96.3%. Part of the drop is the telephone, part is that the
+On the 28 tuning calls, with the original audio, accuracy was 96.9%. Part of the drop is the telephone, part is that the
 cutoffs were tuned on those calls.
 
 ### What automatic transcription costs
 
-The checklist with the rule alone (regular expressions), on the same calls, changing the transcript it reads. There are 96
+The checklist with the rule alone (regular expressions), on the 56 original test calls, changing the transcript it reads. There are 96
 service failures to find. 95% CI in parentheses.
 
 | Transcript | Failures found | Precision | False alarms |
 |---|---|---|---|
-| Human | 84 of 96 | 0.75 (0.67 to 0.83) | 28 |
-| Automatic, original audio | 84 of 96 | 0.67 (0.59 to 0.75) | 42 |
-| Automatic, telephone | 85 of 96 | 0.64 (0.56 to 0.73) | 47 |
+| Human | 84 of 96 | 0.76 (0.68 to 0.85) | 26 |
+| Automatic, original audio | 83 of 96 | 0.69 (0.60 to 0.78) | 38 |
+| Automatic, telephone | 84 of 96 | 0.66 (0.58 to 0.76) | 43 |
 
 **Bad transcription doesn't hide failures, it invents them.** When the model gets the company's name wrong or swallows the
 greeting, the rule doesn't find the proof and accuses the agent. Auditing with automatic transcripts and no review punishes
@@ -63,12 +64,33 @@ The second reader cuts those alarms. On telephone audio:
 
 | Who judges | Failures found | False alarms | Failures missed |
 |---|---|---|---|
-| Rule alone | 85 of 96 | 47 | 11 |
+| Rule alone | 84 of 96 | 43 | 12 |
 | LLM alone (Qwen3.5 2B) | 77 of 96 | 73 | 19 |
-| Both, with review when in doubt | 72 of 96, plus 18 in review | 22 | 6 |
+| Both, with review when in doubt | 72 of 96, plus 17 in review | 21 | 7 |
 
 The LLM alone is the worst of the three. It is worth having as a second opinion because it errs in different places from the
 rule.
+
+### Two attempts at accusing less
+
+On December 31, 2026, looking at the 28 tuning calls in telephone audio, I made two changes. Both were final before the 55 new
+calls were labelled. Results on the 111 test calls, one change on top of the other:
+
+| | Before | New rule | New rule and telephone cutoffs |
+|---|---|---|---|
+| Automatic verdicts | 681 | 689 | 690 |
+| Correct automatic verdicts | 607 | 615 | 623 |
+| False alarms | 58 | 57 | 45 |
+| Failures flagged automatically | 126 | 126 | 115 |
+| Failures missed | 9 | 10 | 13 |
+
+- **Company name, adopted.** "Thank you for calling Motel Six" became "recalling motel sick" in the transcript, and the rule
+  couldn't find the name. Now it accepts the name, even misspelled, if it is in the right place in the greeting. Eight items
+  left review with the right answer, and one more failure was missed. The alarms barely moved, although on the tuning calls
+  they fell from 9 to 4.
+- **LLM cutoffs tuned on the telephone, dropped.** On the tuning calls, validating one at a time, automatic verdicts went from
+  72% to 79%. On the test that gain was gone. What is left is a trade: 12 fewer unfair accusations for 11 fewer flagged
+  failures, 3 of them missed for good.
 
 ### Transcription
 
@@ -112,7 +134,7 @@ The split of speech is reliable. The interruption count is good for comparing ca
 |---|---|---|
 | Transcription | `transcricao.py` | One channel per person, the way the phone system records. No need to guess who spoke, and interruptions are preserved. |
 | Timings | `tempo.py` | An interruption only counts if both keep talking at once for 0.8 s. "Uh-huh" is not an interruption. |
-| Rule | `regras.py` | Reads only the part of the call where the item applies: greeting at the start, goodbye at the end. |
+| Rule | `regras.py` | Reads only the part of the call where the item applies: greeting at the start, goodbye at the end. In the greeting, position counts more than spelling, because the telephone garbles names. |
 | LLM | `llm.py` | First points to the line, then judges only that line. The line is chosen among valid numbers, so the proof always exists. |
 | Calibration | `calibragem.py` | Qwen3.5 2B says "yes" to almost everything: a clear failure scores above 0.6. The order of the scores is good, so each item has its own cutoff, tuned outside the test. |
 | Report | `relatorio.py` | HTML in a single file. Clicking the item goes to the line and plays the audio. |
@@ -160,7 +182,7 @@ uv run auditor ligacao.wav --atendente 1
 ```
 
 **The installation also affects the verdict.** The two round differently, and that moves the LLM's scores. The numbers in this
-README are from the built version. On 6 tuning calls, 3 of the 48 LLM opinions changed from one to the other. If the decision
+README are from the built version; the 55 new calls went through another machine, with another build. On 6 tuning calls, 3 of the 48 LLM opinions changed from one to the other. If the decision
 matters, redo the cutoffs on the machine that will run it, with `evals/calibrar.py`.
 
 ## Evaluate
@@ -172,13 +194,16 @@ uv run python evals/transcrever.py telefone teste
 uv run python evals/wer.py teste telefone
 uv run python evals/tempos.py teste telefone
 uv run python evals/checklist.py regra teste telefone
-uv run python evals/triagem.py llm teste telefone
+uv run python evals/triagem.py llm teste telefone   # use teste2 instead of teste for the new calls
 uv run python evals/portugues.py parakeet
 uv run python evals/velocidade.py
 uv run pytest
 ```
 
-- 28 calls form the `dev` set, the only one used to write the rules and tune the cutoffs. No agent appears in both sets.
+- 28 calls form the `dev` set, the only one used to write the rules and tune the cutoffs. None of its agents appears in the
+  test sets.
+- `teste2` is the 55 new calls. 49 of the 55 agents were already in `teste`, in other calls, because the dataset has almost no
+  unused agents left.
 - The measured numbers are in `evals/resultados/`.
 
 ### Guarding against regressions
@@ -201,9 +226,9 @@ change to transcription, timings or the LLM still needs the commands above, run 
 - **The checklist was only measured in English**, and the rule only reads English. I found no public recording of a Brazilian
   call center. In Portuguese, only transcription was tested, with sentences read aloud, which are easier than a call.
 - **The labels are from AI, not from people.** Models read the human transcripts with the guide in `evals/CRITERIOS.md`. A
-  second model redid 28 of the 56 test calls and agreed on 96% or more of each item. Both can be wrong in the same way.
+  second model redid 56 of the 111 test calls and agreed on 93% or more of each item. Both can be wrong in the same way.
 - The calls are staged. Real customers talk over the agent, with noise and anger.
-- Some items have few failures in the test (empathy 4, goodbye 4, next step 5). The total is more reliable than each item.
+- Some items have few failures in the test (empathy 8, goodbye 7, next step 6). The total is more reliable than each item.
 - A ninth item, "confirms understanding", was dropped before any measurement: the labelers said "yes" in 78 of 84 calls and
   didn't agree on the exceptions.
 - The telephone is simulated. Packet loss and echo were left out.

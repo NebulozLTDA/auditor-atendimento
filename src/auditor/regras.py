@@ -1,6 +1,7 @@
 """Checklist por expressão regular. Rápido, explicável e só em inglês."""
 
 import re
+from itertools import pairwise
 
 from .itens import ITENS, Item, Parecer, janela, limpar
 
@@ -14,6 +15,17 @@ _CADASTRO = (
     r"service|property|ticket|card|claim|farm|patient|passport|id\b|name\b|address\b|postcode|zip|date of birth|birth)"
 )
 
+# A transcrição de telefone perde a maiúscula e troca palavras: "thank you for calling Motel Six" vira "recalling motel
+# sick". Aqui a posição na saudação faz o papel da maiúscula, e estas palavras não podem ser nome de empresa. Sigla sai
+# soletrada: "I C I C I Bank"
+_COMUM = (
+    r"(?:a|about|again|all|alright|am|an|and|are|at|back|because|can|concerning|course|day|do|doing|evening|for|from|glad|"
+    r"good|great|happy|he|hello|help|here|hey|hi|him|how|i|i'm|if|in|is|it|it's|just|let|ma'am|madam|may|me|morning|my|no|"
+    r"now|of|oh|ok|okay|on|our|perfect|please|regarding|regards|right|see|she|sir|so|sorry|speaking|sure|thank|thanks|that|"
+    r"that's|the|them|then|there|they|this|to|today|uh|um|us|we|welcome|well|what|when|with|yeah|yes|you|you're|your)\b"
+)
+_PALAVRA = rf"(?:(?!{_COMUM})[\w'&-]++ ?)"  # o ++ impede que uma palavra longa conte como duas
+
 REGRAS: dict[str, list[str]] = {
     # Maiúscula importa: é o que separa "thank you for calling Ship N Pack" de "thank you for calling today"
     "empresa": [
@@ -26,6 +38,11 @@ REGRAS: dict[str, list[str]] = {
         rf"^(?i:(?:good \w+|hello|hi)[,.!]? )?{_NOME}(?: {_NOME})+[,.!]? (?i:how (?:can|may)|this is|\w+ speaking)",
         r"(?i:customer (?:service|support|care)|help ?desk|support line|information line|inquiry line|department)",
         r"(?i:thank you for (?:calling|contacting)(?: the)? \w+ (?:bank|insurance|clinic|hotel|airlines?|travel|energy))",
+        rf"(?i)(?:calling|contacting|phoning|ringing)(?: in)?(?: to| at)?(?: the)?(?:,? u[hm],?)? (?:{_PALAVRA}|(?-i:[A-Z] [A-Z] [A-Z]\b))",
+        rf"(?i:(?:through|threw|thru|true|fruit) to(?: the)?) {_NOME}",
+        rf"(?i:this is)(?: the)? {_NOME}[.,] (?i:my name)",
+        rf"(?i)\bthis is (?:an?|the) {_PALAVRA}{{1,4}}[.,] how (?:can|may)\b",
+        rf"(?i)(?:^|[.,!?] ){_PALAVRA}{{2,4}}[.,!]? (?:\w+ speaking[.,!]? )?how (?:can|may)\b",
     ],
     "nome": [
         rf"^(?:[^.?!]*[.!?,] )?(?i:this is) {_NOME}[.!]",
@@ -90,10 +107,17 @@ _PROBLEMA = re.compile(
 _CONDICIONAL = re.compile(r"(?i)\b(?:if|should|whenever|in case) (?:you|there)\b[^.?!]{0,40}$")
 
 
+def _textos(falas: list[dict], item: Item) -> list[tuple[int, str]]:
+    """Falas em que procurar. Uma hesitação parte a saudação em duas: "thank you for calling to" / "uh ICICI Bank"."""
+    textos = [(i, limpar(falas[i]["texto"])) for i in janela(falas, item)]
+    if item.trecho == "abertura":
+        textos += [(j, f"{a} {b}") for (_, a), (j, b) in pairwise(textos) if a[-1] not in ".?!"]
+    return textos
+
+
 def _procurar(falas: list[dict], item: Item) -> int | None:
     achadas = []
-    for i in janela(falas, item):
-        texto = limpar(falas[i]["texto"])
+    for i, texto in _textos(falas, item):
         for padrao in REGRAS[item.chave]:
             for achado in re.finditer(padrao, texto):
                 if item.chave == "mais_ajuda" and _CONDICIONAL.search(texto[: achado.start()]):
@@ -102,7 +126,7 @@ def _procurar(falas: list[dict], item: Item) -> int | None:
                 break
     if not achadas:
         return None
-    return achadas[-1] if item.trecho in ("fim", "despedida") else achadas[0]
+    return achadas[-1] if item.trecho in ("fim", "despedida") else min(achadas)
 
 
 def julgar(falas: list[dict]) -> dict[str, Parecer]:

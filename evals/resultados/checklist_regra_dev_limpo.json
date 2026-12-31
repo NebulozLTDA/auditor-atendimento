@@ -6,11 +6,11 @@
  "itens": {
   "empresa": {
    "falhas": 3,
-   "apontadas": 8,
+   "apontadas": 4,
    "achadas": 2,
-   "precisao": 0.25,
+   "precisao": 0.5,
    "cobertura": 0.667,
-   "acerto": 0.75
+   "acerto": 0.893
   },
   "nome": {
    "falhas": 9,
@@ -71,10 +71,20 @@
  },
  "total": {
   "falhas": 38,
-  "apontadas": 43,
+  "apontadas": 39,
   "achadas": 32,
-  "precisao": 0.744,
+  "precisao": 0.821,
   "cobertura": 0.842,
-  "acerto": 0.915
+  "acerto": 0.933
+ },
+ "ic95": {
+  "precisao": [
+   0.698,
+   0.938
+  ],
+  "cobertura": [
+   0.744,
+   0.963
+  ]
  }
 }

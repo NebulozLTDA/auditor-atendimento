@@ -2,10 +2,14 @@
 
 A divisão é por atendente: quem aparece no dev nunca aparece no teste. Sem isso, uma regra ajustada ao jeito
 de falar de um atendente do dev pareceria melhor do que é.
+
+`teste2` veio depois, para medir mudanças feitas quando o `teste` já tinha sido usado. São outras ligações, quase todas de
+atendentes do `teste`: o conjunto de dados só tem mais 6 atendentes. Nenhum é do dev.
 """
 
 import json
 import random
+import time
 import urllib.request
 from collections import defaultdict
 from concurrent.futures import ThreadPoolExecutor
@@ -32,9 +36,12 @@ def baixar(url: str, destino: Path) -> None:
                 parcial.write_bytes(resposta.read())
             parcial.rename(destino)
             return
-        except OSError:
+        except OSError as erro:
             if tentativa == 3:
                 raise
+            # O servidor limita o ritmo (429) e diz quanto esperar
+            espera = getattr(erro, "headers", None) and erro.headers.get("Retry-After")
+            time.sleep(int(espera) if espera and espera.isdigit() else 15 * 2**tentativa)
 
 
 def ler(caminho: Path) -> list[dict]:
@@ -64,8 +71,21 @@ def sortear(ligacoes: list[dict], sorteio: random.Random) -> dict[str, list[dict
     return escolha
 
 
+def sortear_de_novo(ligacoes: list[dict], usadas: dict[str, list[dict]], sorteio: random.Random) -> list[dict]:
+    """Ligações que nenhum outro conjunto usou, uma por atendente, sem os atendentes do dev."""
+    ids = {m["id"] for parte in usadas.values() for m in parte}
+    do_dev = {m["atendente"] for m in usadas["dev"]}
+    por_atendente = defaultdict(list)
+    for ligacao in ligacoes:
+        if ligacao["id"] not in ids and ligacao["atendente"] not in do_dev:
+            por_atendente[ligacao["atendente"]].append(ligacao)
+    atendentes = sorted(por_atendente)
+    sorteio.shuffle(atendentes)
+    return [sorteio.choice(por_atendente[a]) for a in atendentes[: POR_SOTAQUE["teste"]]]
+
+
 def main() -> None:
-    sorteio = random.Random(2027)
+    sorteio, outro_sorteio = random.Random(2027), random.Random(2028)
     baixar(f"{BASE}/word_mappings.py", AUDIO / "word_mappings.py")
     manifesto, arquivos = [], []
     for sotaque in SOTAQUES:
@@ -91,7 +111,9 @@ def main() -> None:
                     "canais": {"atendente": papeis["agent"], "cliente": papeis["customer"]},
                 }
             )
-        for parte, escolhidas in sortear(ligacoes, sorteio).items():
+        escolha = sortear(ligacoes, sorteio)
+        escolha["teste2"] = sortear_de_novo(ligacoes, escolha, outro_sorteio)
+        for parte, escolhidas in escolha.items():
             for ligacao in escolhidas:
                 manifesto.append({"parte": parte, **ligacao})
                 for n in (1, 2):
@@ -99,9 +121,9 @@ def main() -> None:
                     arquivos.append((f"{BASE}/test/{sotaque}/audio/{nome}", AUDIO / "audio" / nome))
     manifesto.sort(key=lambda m: (m["parte"], m["id"]))
     (RAIZ / "evals" / "manifesto.json").write_text(json.dumps(manifesto, ensure_ascii=False, indent=1) + "\n")
-    with ThreadPoolExecutor(8) as fila:
+    with ThreadPoolExecutor(4) as fila:
         list(fila.map(lambda par: baixar(*par), arquivos))
-    for parte in POR_SOTAQUE:
+    for parte in ("dev", "teste", "teste2"):
         do_lado = [m for m in manifesto if m["parte"] == parte]
         horas = sum(m["duracao"] for m in do_lado) / 3600
         print(f"{parte}: {len(do_lado)} ligações, {horas:.1f} h, {len({m['atendente'] for m in do_lado})} atendentes")
