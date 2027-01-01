@@ -42,10 +42,10 @@ def amostra(quantos: int) -> list[tuple[str, str, object]]:
 
 def criar(modelo: str):
     if modelo == "parakeet":
-        from auditor.transcricao import TAXA, Transcritor
+        from auditor.transcricao import Transcritor
 
-        asr = Transcritor().asr
-        return lambda onda: " ".join(t.text for t in asr.recognize(onda, sample_rate=TAXA, batch_size=1))
+        transcritor = Transcritor()
+        return lambda onda: " ".join(f.texto for f in transcritor.falas(onda, "atendente"))
     from faster_whisper import WhisperModel
 
     whisper = WhisperModel("small", device="cpu", compute_type="int8")
