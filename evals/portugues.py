@@ -16,9 +16,12 @@ import dados
 import jiwer
 import soundfile as sf
 from wer import ic95
-from whisper_normalizer.basic import BasicTextNormalizer
 
 from auditor.telefone import passar_pelo_telefone
+
+# Minúsculas e sem pontuação, só isso. O BasicTextNormalizer do Whisper apaga o que está entre parênteses, e o FLEURS tem
+# parênteses que a pessoa lê em voz alta: a transcrição certa desses trechos contava como erro.
+normalizar = jiwer.Compose([jiwer.ToLowerCase(), jiwer.RemovePunctuation(), jiwer.RemoveMultipleSpaces(), jiwer.Strip()])
 
 
 def amostra(quantos: int) -> list[tuple[str, str, object]]:
@@ -51,7 +54,7 @@ def criar(modelo: str):
 
 def main() -> None:
     modelo, quantos = sys.argv[1], int(sys.argv[2]) if len(sys.argv) > 2 else 100
-    transcrever, normalizar = criar(modelo), BasicTextNormalizer()
+    transcrever = criar(modelo)
     frases = amostra(quantos)
     segundos = sum(len(onda) for _, _, onda in frases) / 16_000
     saida = {"modelo": modelo, "frases": len(frases), "minutos": round(segundos / 60, 1), "condicoes": {}}
