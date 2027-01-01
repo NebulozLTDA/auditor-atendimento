@@ -89,12 +89,12 @@ Erro por palavra (WER) do Parakeet TDT 0.6B v3 em int8:
 | Áudio | Original | Telefone |
 |---|---|---|
 | Inglês, call center (82 mil palavras) | 9,7% (8,2 a 11,2) | 13,0% (11,0 a 15,1) |
-| Português, frases lidas (100 frases, 20 min) | 8,1% (5,6 a 11,2) | 10,9% (8,0 a 14,2) |
+| Português, frases lidas (100 gravações, 20 min) | 5,2% (4,1 a 6,5) | 8,0% (6,4 a 9,8) |
 
 A média esconde o sotaque. Com áudio de telefone, o erro vai de 5,5% (Canadá) a 27,0% (Singapura), com 4 ligações por
 sotaque. Um call center com atendentes de várias regiões seria auditado com réguas diferentes.
 
-Em português, o Whisper small fez 10,7% no original e 13,3% no telefone, nas mesmas 100 frases. Os intervalos se
+Em português, o Whisper small fez 7,5% no original e 10,2% no telefone, nas mesmas gravações. Os intervalos se
 sobrepõem, então a escolha pelo Parakeet é pela velocidade: 24 vezes mais rápido que a fala, contra 4 do Whisper.
 
 ### Tempos

@@ -99,12 +99,12 @@ Word error rate (WER) of Parakeet TDT 0.6B v3 in int8:
 | Audio | Original | Telephone |
 |---|---|---|
 | English, call center (82 thousand words) | 9.7% (8.2 to 11.2) | 13.0% (11.0 to 15.1) |
-| Portuguese, read sentences (100 sentences, 20 min) | 8.1% (5.6 to 11.2) | 10.9% (8.0 to 14.2) |
+| Portuguese, read sentences (100 recordings, 20 min) | 5.2% (4.1 to 6.5) | 8.0% (6.4 to 9.8) |
 
 The average hides the accent. With telephone audio, the error goes from 5.5% (Canada) to 27.0% (Singapore), with 4 calls per
 accent. A call center with agents from several regions would be audited with different yardsticks.
 
-In Portuguese, Whisper small got 10.7% on the original and 13.3% on the telephone, on the same 100 sentences. The intervals
+In Portuguese, Whisper small got 7.5% on the original and 10.2% on the telephone, on the same recordings. The intervals
 overlap, so Parakeet was chosen for speed: 24 times faster than speech, against 4 for Whisper.
 
 ### Timings
