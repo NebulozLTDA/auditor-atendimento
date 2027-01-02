@@ -33,7 +33,7 @@ para uma loja e compra uma jaqueta. Aperte o play ou clique em qualquer fala.</p
 <li><strong>Revisar:</strong> os leitores discordam, e uma pessoa decide. Nos três casos desta ligação, um deles estava errado:
 a regra em um, o LLM em dois.</li></ul>
 <p>Nesta ligação, nenhum veredito automático saiu errado. Nos testes, com 111 ligações,
-<a href="{CODIGO}#resultados">mais de um em cada dez estava errado</a>. A transcrição está como o modelo a fez,
+<a href="{CODIGO}#resultados">cerca de um em cada doze estava errado</a>. A transcrição está como o modelo a fez,
 com os erros dele.</p>
 <p lang="en" class="leve">The call is in English and the report is in Portuguese.
 <a href="{CODIGO}/blob/main/README.en.md">Read about the project in English</a>.</p></div>"""

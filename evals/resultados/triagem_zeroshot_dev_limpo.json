@@ -3,11 +3,15 @@
  "parte": "dev",
  "fonte": "limpo",
  "casos": 224,
- "automatico": 0.509,
- "acerto_do_automatico": 0.956,
+ "automatico": 0.442,
+ "acerto_do_automatico": 0.929,
+ "acerto_ic95": [
+  0.876,
+  0.978
+ ],
  "falhas": 38,
- "falhas_apontadas": 22,
- "falhas_para_revisao": 15,
- "falhas_perdidas": 1,
+ "falhas_apontadas": 15,
+ "falhas_para_revisao": 20,
+ "falhas_perdidas": 3,
  "alarmes_falsos": 4
 }

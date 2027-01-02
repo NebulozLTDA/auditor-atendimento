@@ -24,18 +24,18 @@ do teste original e 55 sorteadas depois, para medir uma mudança na regra. As li
 
 | | Teste original (56) | Ligações novas (55) |
 |---|---|---|
-| Vereditos automáticos | 77,7% | 77,5% |
-| Acerto dos automáticos | 90,8% (87,6 a 93,9) | 87,7% (83,9 a 91,6) |
-| Falhas apontadas sozinhas | 72 de 96 | 54 de 71 |
-| Falhas mandadas para revisão | 17 de 96 | 14 de 71 |
-| **Falhas que passaram** | **7 de 96** | **3 de 71** |
-| Alarmes falsos | 21 | 36 |
+| Vereditos automáticos | 78,8% | 78,2% |
+| Acerto dos automáticos | 92,6% (90,0 a 94,9) | 90,1% (87,0 a 93,2) |
+| Falhas apontadas sozinhas | 73 de 96 | 53 de 71 |
+| Falhas mandadas para revisão | 18 de 96 | 13 de 71 |
+| **Falhas que passaram** | **5 de 96** | **5 de 71** |
+| Alarmes falsos | 20 | 26 |
 
-Nos dois conjuntos juntos, uma pessoa revisa 199 itens, em vez de 888, e 157 das 167 falhas chegam até ela ou são apontadas.
-**Mais de um em cada dez vereditos automáticos ainda está errado** (74 de 689), então a ficha serve para orientar o
+Nos dois conjuntos juntos, uma pessoa revisa 191 itens, em vez de 888, e 157 das 167 falhas chegam até ela ou são apontadas.
+**Cerca de um em cada doze vereditos automáticos ainda está errado** (60 de 697), então a ficha serve para orientar o
 supervisor, não para punir sozinha.
 
-Nas 28 ligações de ajuste, com áudio original, o acerto era de 96,9%. Parte da queda é o telefone, parte é que os cortes
+Nas 28 ligações de ajuste, com áudio original, o acerto é de 96,8%. Parte da queda é o telefone, parte é que os cortes
 foram ajustados naquelas ligações.
 
 ### Quanto a transcrição automática custa
@@ -46,8 +46,8 @@ atendimento para achar. IC 95% entre parênteses.
 | Transcrição | Falhas achadas | Precisão | Alarmes falsos |
 |---|---|---|---|
 | Humana | 84 de 96 | 0,76 (0,68 a 0,85) | 26 |
-| Automática, áudio original | 83 de 96 | 0,69 (0,60 a 0,78) | 38 |
-| Automática, telefone | 84 de 96 | 0,66 (0,58 a 0,76) | 43 |
+| Automática, áudio original | 83 de 96 | 0,68 (0,59 a 0,77) | 39 |
+| Automática, telefone | 85 de 96 | 0,66 (0,58 a 0,75) | 43 |
 
 **Transcrever mal não esconde falhas, inventa.** Quando o modelo erra o nome da empresa ou engole a saudação, a regra não
 encontra a prova e acusa o atendente. Quem audita com transcrição automática sem revisão pune gente que cumpriu o roteiro.
@@ -56,16 +56,17 @@ O segundo leitor corta esses alarmes. No áudio de telefone:
 
 | Quem julga | Falhas achadas | Alarmes falsos | Falhas perdidas |
 |---|---|---|---|
-| Só a regra | 84 de 96 | 43 | 12 |
-| Só o LLM (Qwen3.5 2B) | 77 de 96 | 73 | 19 |
-| Os dois, com revisão na dúvida | 72 de 96, mais 17 em revisão | 21 | 7 |
+| Só a regra | 85 de 96 | 43 | 11 |
+| Só o LLM (Qwen3.5 2B) | 78 de 96 | 62 | 18 |
+| Os dois, com revisão na dúvida | 73 de 96, mais 18 em revisão | 20 | 5 |
 
 O LLM sozinho é o pior dos três. Ele vale como segunda opinião porque erra em lugares diferentes da regra.
 
 ### Duas tentativas de acusar menos
 
 Em 31/12/2026, olhando as 28 ligações de ajuste em áudio de telefone, fiz duas mudanças. Fechei as duas antes de rotular as
-55 ligações novas. Resultado nas 111 ligações de teste, com uma mudança somada à outra:
+55 ligações novas. Resultado nas 111 ligações de teste, com uma mudança somada à outra. Os números são de antes da
+[mudança no corte do áudio](#o-corte-do-áudio), que veio depois:
 
 | | Antes | Regra nova | Regra nova e cortes de telefone |
 |---|---|---|---|
@@ -88,14 +89,36 @@ Erro por palavra (WER) do Parakeet TDT 0.6B v3 em int8:
 
 | Áudio | Original | Telefone |
 |---|---|---|
-| Inglês, call center (82 mil palavras) | 9,7% (8,2 a 11,2) | 13,0% (11,0 a 15,1) |
-| Português, frases lidas (100 gravações, 20 min) | 5,2% (4,1 a 6,5) | 8,0% (6,4 a 9,8) |
+| Inglês, call center (82 mil palavras) | 8,7% (7,4 a 9,9) | 10,4% (8,8 a 12,2) |
+| Português, frases lidas (100 gravações, 20 min) | 5,2% (4,1 a 6,5) | 7,0% (5,5 a 8,8) |
 
-A média esconde o sotaque. Com áudio de telefone, o erro vai de 5,5% (Canadá) a 27,0% (Singapura), com 4 ligações por
+A média esconde o sotaque. Com áudio de telefone, o erro vai de 4,1% (Canadá) a 21,4% (Singapura), com 4 ligações por
 sotaque. Um call center com atendentes de várias regiões seria auditado com réguas diferentes.
 
 Em português, o Whisper small fez 7,5% no original e 10,2% no telefone, nas mesmas gravações. Os intervalos se
-sobrepõem, então a escolha pelo Parakeet é pela velocidade: 24 vezes mais rápido que a fala, contra 4 do Whisper.
+sobrepõem, então a escolha pelo Parakeet é pela velocidade: 28 vezes mais rápido que a fala, contra 5 do Whisper.
+
+### O corte do áudio
+
+Antes, cada trecho entre duas pausas ia sozinho para o Parakeet. Ele escolhe a língua por conta própria, entre 25, e num
+trecho curto falta contexto: trocava palavras e chegava a escrever "No sé qué es lo que" numa ligação em inglês. Agora ele ouve
+janelas de até 25 s, com vários trechos e as pausas entre eles, e cada palavra volta para a sua fala pelo instante em que foi
+dita. Escolhi a mudança nas 28 ligações de ajuste e a fechei antes de medir nas 111 de teste, em áudio de telefone:
+
+| | Antes | Agora | Diferença (IC 95%) |
+|---|---|---|---|
+| Erro por palavra | 13,1% | 10,7% | -2,4 pontos (-2,9 a -2,0) |
+| Acerto dos vereditos automáticos | 89,4% | 91,4% | +2,0 pontos (0,0 a 3,9) |
+| Alarmes falsos | 59 | 46 | -13 (-25 a -1) |
+| Falhas que passaram | 9 | 10 | +1 (-4 a +6) |
+
+- **A transcrição melhorou mais que a ficha.** O erro caiu em 104 das 111 ligações e subiu em 6. Na ficha, o ganho é ter menos
+  acusação injusta. As falhas que passam não diminuíram.
+- **No áudio original, a ficha não ganhou.** O erro caiu de 9,7% para 8,7% nas 56 ligações do teste original, mas a regra
+  continua com 83 falhas achadas, e os alarmes falsos foram de 38 para 39.
+- **A primeira hipótese estava errada.** Parecia que o corte comia o começo das palavras. Dar mais folga a cada trecho
+  piorou a transcrição nas ligações de ajuste, de 13,4% para 13,7%.
+- **O custo é pequeno.** Numa ligação de 10,4 min, a transcrição leva cerca de 2 s a mais.
 
 ### Tempos
 
@@ -122,7 +145,7 @@ gravação em 2 canais ──> detector de voz ──> tempos
 
 | Etapa | Arquivo | Decisão que vale explicar |
 |---|---|---|
-| Transcrição | `transcricao.py` | Um canal por pessoa, como a central telefônica grava. Dispensa adivinhar quem falou e preserva a interrupção. |
+| Transcrição | `transcricao.py` | Um canal por pessoa, como a central telefônica grava. Dispensa adivinhar quem falou e preserva a interrupção. O modelo ouve janelas de até 25 s, porque em trecho curto falta contexto. |
 | Tempos | `tempo.py` | Interrupção só conta se os dois seguem falando juntos por 0,8 s. "Aham" não é interrupção. |
 | Regra | `regras.py` | Lê só o trecho da ligação em que o item vale: saudação no começo, despedida no fim. Na saudação, a posição vale mais que a grafia, porque o telefone deforma os nomes. |
 | LLM | `llm.py` | Primeiro aponta a fala, depois julga só ela. A fala é escolhida entre números válidos, então a prova sempre existe. |
@@ -131,7 +154,7 @@ gravação em 2 canais ──> detector de voz ──> tempos
 | API | `api.py` | Aceita o áudio, responde na hora e audita em fila. A fila sobrevive a uma reinicialização. |
 
 O classificador zero-shot (mDeBERTa) foi testado como segundo leitor e descartado. Nas 28 ligações de ajuste, validando
-uma de cada vez, 22% das falhas que ele apontou eram reais, contra 56% do LLM.
+uma de cada vez, 20% das falhas que ele apontou eram reais, contra 47% do LLM.
 
 ## Rodar
 
@@ -158,10 +181,10 @@ Uma ligação de 10,4 min, em 4 núcleos:
 
 | Instalação | Tempo total |
 |---|---|
-| Pacote pronto do llama.cpp, o que o `uv` baixa | 2 min 26 s |
-| llama.cpp compilado para a máquina | cerca de 1 min 34 s |
+| Pacote pronto do llama.cpp, o que o `uv` baixa | 1 min 49 s |
+| llama.cpp compilado para a máquina | 1 min 16 s |
 
-No segundo caso, são 9 s no detector de voz, 38 s na transcrição e 48 s no LLM. Só vale a pena em CPU com AVX-512, e
+No segundo caso, são 9 s no detector de voz, 32 s na transcrição e 36 s no LLM. Só vale a pena em CPU com AVX-512, e
 precisa de um compilador C++:
 
 ```bash
@@ -170,9 +193,8 @@ uv run auditor ligacao.wav --atendente 1
 ```
 
 **A instalação também mexe no veredito.** As duas arredondam diferente, e isso move as notas do LLM. Os números deste README
-são da versão compilada; as 55 ligações novas passaram por outra máquina, com outra compilação. Em 6 ligações de ajuste, 3 dos
-48 pareceres do LLM mudaram de uma para a outra. Se a decisão importa, refaça os cortes na máquina que vai rodar, com
-`evals/calibrar.py`.
+são da versão compilada. Em 6 ligações de ajuste, 3 dos 48 pareceres do LLM mudaram de uma para a outra. Se a decisão
+importa, refaça os cortes na máquina que vai rodar, com `evals/calibrar.py`.
 
 ## Avaliar
 

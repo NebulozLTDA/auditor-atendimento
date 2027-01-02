@@ -31,18 +31,18 @@ network does. Machine: 4 cores, no GPU.
 
 | | Original test (56) | New calls (55) |
 |---|---|---|
-| Automatic verdicts | 77.7% | 77.5% |
-| Accuracy of the automatic ones | 90.8% (87.6 to 93.9) | 87.7% (83.9 to 91.6) |
-| Failures flagged automatically | 72 of 96 | 54 of 71 |
-| Failures sent to review | 17 of 96 | 14 of 71 |
-| **Failures missed** | **7 of 96** | **3 of 71** |
-| False alarms | 21 | 36 |
+| Automatic verdicts | 78.8% | 78.2% |
+| Accuracy of the automatic ones | 92.6% (90.0 to 94.9) | 90.1% (87.0 to 93.2) |
+| Failures flagged automatically | 73 of 96 | 53 of 71 |
+| Failures sent to review | 18 of 96 | 13 of 71 |
+| **Failures missed** | **5 of 96** | **5 of 71** |
+| False alarms | 20 | 26 |
 
-Over both sets, a person reviews 199 items instead of 888, and 157 of the 167 failures reach them or are flagged. **More than
-one in ten automatic verdicts is still wrong** (74 of 689), so the report is there to guide the supervisor, not to punish on
+Over both sets, a person reviews 191 items instead of 888, and 157 of the 167 failures reach them or are flagged. **About
+one in twelve automatic verdicts is still wrong** (60 of 697), so the report is there to guide the supervisor, not to punish on
 its own.
 
-On the 28 tuning calls, with the original audio, accuracy was 96.9%. Part of the drop is the telephone, part is that the
+On the 28 tuning calls, with the original audio, accuracy is 96.8%. Part of the drop is the telephone, part is that the
 cutoffs were tuned on those calls.
 
 ### What automatic transcription costs
@@ -53,8 +53,8 @@ service failures to find. 95% CI in parentheses.
 | Transcript | Failures found | Precision | False alarms |
 |---|---|---|---|
 | Human | 84 of 96 | 0.76 (0.68 to 0.85) | 26 |
-| Automatic, original audio | 83 of 96 | 0.69 (0.60 to 0.78) | 38 |
-| Automatic, telephone | 84 of 96 | 0.66 (0.58 to 0.76) | 43 |
+| Automatic, original audio | 83 of 96 | 0.68 (0.59 to 0.77) | 39 |
+| Automatic, telephone | 85 of 96 | 0.66 (0.58 to 0.75) | 43 |
 
 **Bad transcription doesn't hide failures, it invents them.** When the model gets the company's name wrong or swallows the
 greeting, the rule doesn't find the proof and accuses the agent. Auditing with automatic transcripts and no review punishes
@@ -64,9 +64,9 @@ The second reader cuts those alarms. On telephone audio:
 
 | Who judges | Failures found | False alarms | Failures missed |
 |---|---|---|---|
-| Rule alone | 84 of 96 | 43 | 12 |
-| LLM alone (Qwen3.5 2B) | 77 of 96 | 73 | 19 |
-| Both, with review when in doubt | 72 of 96, plus 17 in review | 21 | 7 |
+| Rule alone | 85 of 96 | 43 | 11 |
+| LLM alone (Qwen3.5 2B) | 78 of 96 | 62 | 18 |
+| Both, with review when in doubt | 73 of 96, plus 18 in review | 20 | 5 |
 
 The LLM alone is the worst of the three. It is worth having as a second opinion because it errs in different places from the
 rule.
@@ -74,7 +74,8 @@ rule.
 ### Two attempts at accusing less
 
 On December 31, 2026, looking at the 28 tuning calls in telephone audio, I made two changes. Both were final before the 55 new
-calls were labelled. Results on the 111 test calls, one change on top of the other:
+calls were labelled. Results on the 111 test calls, one change on top of the other. The numbers are from before the
+[change to the audio cutting](#how-the-audio-is-cut), which came later:
 
 | | Before | New rule | New rule and telephone cutoffs |
 |---|---|---|---|
@@ -98,14 +99,36 @@ Word error rate (WER) of Parakeet TDT 0.6B v3 in int8:
 
 | Audio | Original | Telephone |
 |---|---|---|
-| English, call center (82 thousand words) | 9.7% (8.2 to 11.2) | 13.0% (11.0 to 15.1) |
-| Portuguese, read sentences (100 recordings, 20 min) | 5.2% (4.1 to 6.5) | 8.0% (6.4 to 9.8) |
+| English, call center (82 thousand words) | 8.7% (7.4 to 9.9) | 10.4% (8.8 to 12.2) |
+| Portuguese, read sentences (100 recordings, 20 min) | 5.2% (4.1 to 6.5) | 7.0% (5.5 to 8.8) |
 
-The average hides the accent. With telephone audio, the error goes from 5.5% (Canada) to 27.0% (Singapore), with 4 calls per
+The average hides the accent. With telephone audio, the error goes from 4.1% (Canada) to 21.4% (Singapore), with 4 calls per
 accent. A call center with agents from several regions would be audited with different yardsticks.
 
 In Portuguese, Whisper small got 7.5% on the original and 10.2% on the telephone, on the same recordings. The intervals
-overlap, so Parakeet was chosen for speed: 24 times faster than speech, against 4 for Whisper.
+overlap, so Parakeet was chosen for speed: 28 times faster than speech, against 5 for Whisper.
+
+### How the audio is cut
+
+Before, each stretch between two pauses went to Parakeet alone. It picks the language by itself, out of 25, and a short stretch
+lacks context: it swapped words and even wrote "No sé qué es lo que" in a call in English. Now it hears windows of up to 25 s,
+with several stretches and the pauses between them, and each word goes back to its line by the moment it was said. I chose the
+change on the 28 tuning calls and froze it before measuring on the 111 test calls, in telephone audio:
+
+| | Before | Now | Difference (95% CI) |
+|---|---|---|---|
+| Word error rate | 13.1% | 10.7% | -2.4 points (-2.9 to -2.0) |
+| Accuracy of the automatic verdicts | 89.4% | 91.4% | +2.0 points (0.0 to 3.9) |
+| False alarms | 59 | 46 | -13 (-25 to -1) |
+| Failures missed | 9 | 10 | +1 (-4 to +6) |
+
+- **Transcription improved more than the report did.** The error fell in 104 of the 111 calls and rose in 6. In the report, the
+  gain is fewer unfair accusations. Missed failures did not go down.
+- **With the original audio, the report gained nothing.** The error fell from 9.7% to 8.7% on the 56 original test calls, but the
+  rule still finds 83 failures, and false alarms went from 38 to 39.
+- **The first hypothesis was wrong.** It looked like the cut was eating the start of words. Giving each stretch more margin
+  made transcription worse on the tuning calls, from 13.4% to 13.7%.
+- **The cost is small.** On a 10.4 min call, transcription takes about 2 s longer.
 
 ### Timings
 
@@ -132,7 +155,7 @@ The split of speech is reliable. The interruption count is good for comparing ca
 
 | Stage | File | The decision worth explaining |
 |---|---|---|
-| Transcription | `transcricao.py` | One channel per person, the way the phone system records. No need to guess who spoke, and interruptions are preserved. |
+| Transcription | `transcricao.py` | One channel per person, the way the phone system records. No need to guess who spoke, and interruptions are preserved. The model hears windows of up to 25 s, because a short stretch lacks context. |
 | Timings | `tempo.py` | An interruption only counts if both keep talking at once for 0.8 s. "Uh-huh" is not an interruption. |
 | Rule | `regras.py` | Reads only the part of the call where the item applies: greeting at the start, goodbye at the end. In the greeting, position counts more than spelling, because the telephone garbles names. |
 | LLM | `llm.py` | First points to the line, then judges only that line. The line is chosen among valid numbers, so the proof always exists. |
@@ -141,7 +164,7 @@ The split of speech is reliable. The interruption count is good for comparing ca
 | API | `api.py` | Takes the audio, answers right away and audits in a queue. The queue survives a restart. |
 
 The zero-shot classifier (mDeBERTa) was tested as the second reader and dropped. On the 28 tuning calls, validating one at a
-time, 22% of the failures it flagged were real, against 56% for the LLM.
+time, 20% of the failures it flagged were real, against 47% for the LLM.
 
 ## Run it
 
@@ -170,10 +193,10 @@ A 10.4 min call, on 4 cores:
 
 | Installation | Total time |
 |---|---|
-| Prebuilt llama.cpp package, the one `uv` downloads | 2 min 26 s |
-| llama.cpp built for the machine | about 1 min 34 s |
+| Prebuilt llama.cpp package, the one `uv` downloads | 1 min 49 s |
+| llama.cpp built for the machine | 1 min 16 s |
 
-In the second case, that is 9 s in the voice detector, 38 s in transcription and 48 s in the LLM. It is only worth it on a CPU
+In the second case, that is 9 s in the voice detector, 32 s in transcription and 36 s in the LLM. It is only worth it on a CPU
 with AVX-512, and it needs a C++ compiler:
 
 ```bash
@@ -182,7 +205,7 @@ uv run auditor ligacao.wav --atendente 1
 ```
 
 **The installation also affects the verdict.** The two round differently, and that moves the LLM's scores. The numbers in this
-README are from the built version; the 55 new calls went through another machine, with another build. On 6 tuning calls, 3 of the 48 LLM opinions changed from one to the other. If the decision
+README are from the built version. On 6 tuning calls, 3 of the 48 LLM opinions changed from one to the other. If the decision
 matters, redo the cutoffs on the machine that will run it, with `evals/calibrar.py`.
 
 ## Evaluate

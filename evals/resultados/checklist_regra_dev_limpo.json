@@ -6,19 +6,19 @@
  "itens": {
   "empresa": {
    "falhas": 3,
-   "apontadas": 4,
+   "apontadas": 5,
    "achadas": 2,
-   "precisao": 0.5,
+   "precisao": 0.4,
    "cobertura": 0.667,
-   "acerto": 0.893
+   "acerto": 0.857
   },
   "nome": {
    "falhas": 9,
    "apontadas": 8,
-   "achadas": 8,
-   "precisao": 1.0,
-   "cobertura": 0.889,
-   "acerto": 0.964
+   "achadas": 7,
+   "precisao": 0.875,
+   "cobertura": 0.778,
+   "acerto": 0.893
   },
   "oferece_ajuda": {
    "falhas": 3,
@@ -42,15 +42,15 @@
    "achadas": 0,
    "precisao": null,
    "cobertura": 0.0,
-   "acerto": 0.857
+   "acerto": 0.821
   },
   "proximo_passo": {
    "falhas": 0,
-   "apontadas": 1,
+   "apontadas": 2,
    "achadas": 0,
    "precisao": 0.0,
    "cobertura": null,
-   "acerto": 0.964
+   "acerto": 0.929
   },
   "mais_ajuda": {
    "falhas": 15,
@@ -71,20 +71,20 @@
  },
  "total": {
   "falhas": 38,
-  "apontadas": 39,
-  "achadas": 32,
-  "precisao": 0.821,
-  "cobertura": 0.842,
-  "acerto": 0.933
+  "apontadas": 41,
+  "achadas": 31,
+  "precisao": 0.756,
+  "cobertura": 0.816,
+  "acerto": 0.911
  },
  "ic95": {
   "precisao": [
-   0.698,
-   0.938
+   0.61,
+   0.886
   ],
   "cobertura": [
-   0.744,
-   0.963
+   0.704,
+   0.935
   ]
  }
 }

@@ -59,286 +59,280 @@
  },
  "falas": [
   {
-   "inicio": 12.23,
-   "fim": 15.17,
+   "inicio": 12.06,
+   "fim": 15.34,
    "papel": "atendente",
-   "texto": "Ring Ring, uh, high beer the"
+   "texto": "Ring Ring, uh hi there, be st"
   },
   {
-   "inicio": 15.87,
-   "fim": 19.81,
+   "inicio": 15.7,
+   "fim": 19.98,
    "papel": "atendente",
-   "texto": "style hus customer care. This is Alec. What can I help you with today?"
+   "texto": "style huss customer care. This is Alec. What can I help you with today?"
   },
   {
-   "inicio": 20.71,
-   "fim": 21.28,
+   "inicio": 20.54,
+   "fim": 21.45,
    "papel": "cliente",
-   "texto": "Hm"
+   "texto": "Hey I"
   },
   {
-   "inicio": 23.11,
-   "fim": 37.09,
+   "inicio": 22.94,
+   "fim": 37.26,
    "papel": "cliente",
-   "texto": "in your website last night, I think I fell down a shopping rabbit hole and I saw your new autumn go collection. I'm obsessed with the corduroy crop jacket. I just wanted to check if you still have it in stock."
+   "texto": "was browsing your website last night. I think I fell down a shopping rabbit hole and I saw your new Autumn Go collection. I'm obsessed with the corduroy cop jacket. I just wanted to check if you still have it in stock."
   },
   {
-   "inicio": 37.28,
-   "fim": 47.55,
+   "inicio": 37.11,
+   "fim": 47.72,
    "papel": "atendente",
    "texto": "Mhm. Yeah, that jacket's been a fan fave. You've got good taste. Um, it's one of our best sellers this season. Let me check real quick."
   },
   {
-   "inicio": 50.21,
-   "fim": 50.65,
+   "inicio": 50.04,
+   "fim": 50.82,
    "papel": "cliente",
-   "texto": "Yeah."
+   "texto": "You"
   },
   {
-   "inicio": 54.69,
-   "fim": 63.84,
+   "inicio": 54.52,
+   "fim": 64.01,
    "papel": "atendente",
    "texto": "Looks like we've still got a few left in chestnut, brown, olive green and cream. Which one caught your eye?"
   },
   {
-   "inicio": 65.95,
-   "fim": 70.97,
+   "inicio": 65.78,
+   "fim": 71.14,
    "papel": "cliente",
-   "texto": "Definitely the cream one. It looks so cozy and cheap. Do you have it in a medium?"
+   "texto": "Definitely the cream one. It looks so cozy and chic. Do you have it in a medium?"
   },
   {
-   "inicio": 71.97,
-   "fim": 75.07,
+   "inicio": 71.8,
+   "fim": 75.24,
    "papel": "atendente",
-   "texto": "Let's see, medium cream"
+   "texto": "Let's see, medium cream."
   },
   {
-   "inicio": 82.31,
-   "fim": 90.11,
+   "inicio": 82.14,
+   "fim": 90.28,
    "papel": "atendente",
    "texto": "Yep. We've got three left in stock. Honestly, if you wait too long they might disappear like"
   },
   {
-   "inicio": 91.01,
-   "fim": 94.59,
+   "inicio": 90.84,
+   "fim": 94.76,
    "papel": "atendente",
-   "texto": "ASAP, you know, these things are moving quick, so"
+   "texto": "ASAP. You know, these things are moving quick, so"
   },
   {
-   "inicio": 99.01,
-   "fim": 106.37,
+   "inicio": 98.84,
+   "fim": 106.54,
    "papel": "cliente",
    "texto": "That's such a tragedy. Okay, I'm definitely grabbing one. I was just worried because sometimes I'm between a small and a medium. How's the fit?"
   },
   {
-   "inicio": 107.23,
-   "fim": 125.12,
+   "inicio": 107.06,
+   "fim": 125.29,
    "papel": "atendente",
-   "texto": "Yeah, uh good question. So we do have a fit scale on the site, but fit's slightly relaxed, so medium should give you that comfy layered look without being oversized. Um, perfect for pairing with like a sweater or scarf."
+   "texto": "Yeah, uh, good question. So, we do have a fit scale on the site, but fit's slightly relaxed, so medium should give you that comfy layered look without being oversized. Um, perfect for pairing with like a sweater or scarf."
   },
   {
-   "inicio": 126.31,
-   "fim": 132.93,
+   "inicio": 126.14,
+   "fim": 133.1,
    "papel": "cliente",
-   "texto": "Sounds perfect. Um, speaking of sweaters, do you still have the rib knit sort of fixing this scene?"
+   "texto": "Sounds perfect. Um, speaking of sweaters, do you still have the rib knit sort of fixing from this scene?"
   },
   {
-   "inicio": 135.17,
-   "fim": 147.07,
+   "inicio": 135.0,
+   "fim": 147.24,
    "papel": "atendente",
-   "texto": "Um, yeah, I mean, actually it seems like you've done your homework. I love it. Um, yeah, we've got that one too. Sizes are going fast, but small, medium, still available."
+   "texto": "Um, yeah, I mean actually it seems like you've done your homework. I love it. Um, yeah, we've got that one too. Sizes are going fast, but small, medium, still available."
   },
   {
-   "inicio": 148.23,
-   "fim": 152.77,
+   "inicio": 148.06,
+   "fim": 152.94,
    "papel": "cliente",
    "texto": "You're making this too easy for me. I'll probably regret not buying both. So yeah."
   },
   {
-   "inicio": 153.19,
-   "fim": 157.66,
+   "inicio": 153.02,
+   "fim": 157.83,
    "papel": "atendente",
    "texto": "Hey, I'm just here to support your excellent fashion decisions."
   },
   {
-   "inicio": 158.31,
-   "fim": 169.79,
+   "inicio": 158.14,
+   "fim": 169.96,
    "papel": "cliente",
-   "texto": "You're dangerous, Alex. Um, okay. If I get both the jacket and the sweater, what are my delivery options? I need them soon for a work trip next week."
+   "texto": "You're dangerous, Alex. Um, okay. If I get both, the jacket and the sweater, what are my delivery options? I need them soon for a work trip next week."
   },
   {
-   "inicio": 170.24,
-   "fim": 184.41,
+   "inicio": 170.07,
+   "fim": 184.58,
    "papel": "atendente",
    "texto": "Yeah, we we've got you covered, girl, don't worry about it. So standard shipping takes about five to seven bi business days, but we offer express delivery. That's two to three business days for twelve ninety five."
   },
   {
-   "inicio": 184.96,
-   "fim": 186.11,
+   "inicio": 184.79,
+   "fim": 186.28,
    "papel": "cliente",
-   "texto": "Mm. Okay."
+   "texto": "Mm, okay."
   },
   {
-   "inicio": 186.75,
-   "fim": 192.73,
+   "inicio": 186.58,
+   "fim": 192.9,
    "papel": "cliente",
    "texto": "I might need that. I'm leaving in five days. If I ordered today, Express should get here in time, right?"
   },
   {
-   "inicio": 193.19,
-   "fim": 200.13,
+   "inicio": 193.02,
+   "fim": 200.3,
    "papel": "atendente",
-   "texto": "Yep. You're good. If you place the order before four today, it'll ship out tonight. Should arrive Thursday."
+   "texto": "Yep. You're good. If you place the order before four today, it'll ship out tonight, should arrive Thursday"
   },
   {
-   "inicio": 200.96,
-   "fim": 206.14,
+   "inicio": 200.79,
+   "fim": 206.31,
    "papel": "atendente",
    "texto": "on time for your biz trip and you'll be looking fly."
   },
   {
-   "inicio": 206.66,
-   "fim": 214.4,
+   "inicio": 206.49,
+   "fim": 214.57,
    "papel": "cliente",
    "texto": "Mm, perfect, perfect, perfect. And if for some reason the jacket doesn't fit, what's your return or exchange policy?"
   },
   {
-   "inicio": 214.95,
-   "fim": 225.15,
+   "inicio": 214.78,
+   "fim": 225.32,
    "papel": "atendente",
    "texto": "Yeah, totally totally fair question. So, um our return policy or exchange when things don't fit is actually gym membership."
   },
   {
-   "inicio": 228.99,
-   "fim": 229.73,
+   "inicio": 228.82,
+   "fim": 229.9,
    "papel": "cliente",
    "texto": "Mm."
   },
   {
-   "inicio": 231.17,
-   "fim": 231.74,
+   "inicio": 231.0,
+   "fim": 231.91,
    "papel": "cliente",
    "texto": "Okay."
   },
   {
-   "inicio": 233.51,
-   "fim": 239.29,
+   "inicio": 233.34,
+   "fim": 239.46,
    "papel": "cliente",
    "texto": "That's actually super convenient. Some stores make it feel like an obstacle course just to return something, you know?"
   },
   {
-   "inicio": 239.75,
-   "fim": 261.5,
+   "inicio": 239.58,
+   "fim": 261.67,
    "papel": "atendente",
    "texto": "Yeah, no n not an obstacle course. Um, you know, we just like to promote healthy living. So if, you know, you need some help, we can just get you um a gym membership, but we try and make it painless. Um, we just want you to love your your stuff and not stress over, you know, having to ship stuff back or anything like that."
   },
   {
-   "inicio": 264.1,
-   "fim": 264.77,
+   "inicio": 263.93,
+   "fim": 264.94,
    "papel": "cliente",
-   "texto": "Ya."
+   "texto": "Yeah."
   },
   {
-   "inicio": 265.83,
-   "fim": 275.42,
+   "inicio": 265.66,
+   "fim": 275.59,
    "papel": "cliente",
    "texto": "Definitely. Um, I appreciate that. One more thing, do you guys do gift wrapping? It's not technically a gift for someone else, but it makes me feel fancy."
   },
   {
-   "inicio": 276.03,
-   "fim": 288.67,
+   "inicio": 275.86,
+   "fim": 288.84,
    "papel": "atendente",
-   "texto": "Yeah, I get it. Uh a little self gifting never hurt anybody. But uh we do offer gift wrapping for five dollars. It comes in a craft box with some ribbon and a little handwritten note if you want."
+   "texto": "Yeah, I get it. Uh a little self gifting, never hurt anybody, but uh we do offer gift wrapping for five dollars. It comes in a craft box with some ribbon and a little handwritten note if you want."
   },
   {
-   "inicio": 289.83,
-   "fim": 292.29,
+   "inicio": 289.66,
+   "fim": 292.46,
    "papel": "cliente",
    "texto": "Yeah, that's adorable. Okay, yeah, I'll do that."
   },
   {
-   "inicio": 292.83,
-   "fim": 295.39,
+   "inicio": 292.66,
+   "fim": 295.56,
    "papel": "atendente",
-   "texto": "Okay, uh, what do you want the note to say?"
+   "texto": "Okay, uh what do you want the note to say?"
   },
   {
-   "inicio": 298.82,
-   "fim": 299.36,
+   "inicio": 298.65,
+   "fim": 299.53,
    "papel": "cliente",
    "texto": "Mm."
   },
   {
-   "inicio": 301.03,
-   "fim": 302.85,
+   "inicio": 300.86,
+   "fim": 303.02,
    "papel": "cliente",
    "texto": "I love myself."
   },
   {
-   "inicio": 303.68,
-   "fim": 315.77,
+   "inicio": 303.51,
+   "fim": 315.94,
    "papel": "atendente",
-   "texto": "Okay, so I'll just put I love myself. Um, nice. So let's review one cream cropped jacket in medium, one sunset orange rib knit"
+   "texto": "Okay. So I'll just put I love myself. Um, nice. So let's review one cream cropped jacket in medium, one sunset orange rib knit,"
   },
   {
-   "inicio": 316.83,
-   "fim": 322.72,
+   "inicio": 316.66,
+   "fim": 322.89,
    "papel": "atendente",
-   "texto": "Turtleneck in medium, express shipping and gift wrapping. Sound about right?"
+   "texto": "turtleneck in medium, express shipping and gift wrapping. Sound about right? Yeah."
   },
   {
-   "inicio": 322.66,
-   "fim": 324.38,
+   "inicio": 322.49,
+   "fim": 324.55,
    "papel": "cliente",
    "texto": "Yeah, it all sounds good."
   },
   {
-   "inicio": 325.6,
-   "fim": 328.57,
+   "inicio": 325.43,
+   "fim": 328.74,
    "papel": "atendente",
    "texto": "Perfect. So we're looking at"
   },
   {
-   "inicio": 329.22,
-   "fim": 334.46,
+   "inicio": 329.05,
+   "fim": 334.63,
    "papel": "atendente",
    "texto": "your total with express delivery and gift wrapping one fifty four eighty five."
   },
   {
-   "inicio": 335.23,
-   "fim": 337.53,
+   "inicio": 335.06,
+   "fim": 337.7,
    "papel": "cliente",
    "texto": "Got it. Okay, yeah, that sounds good."
   },
   {
-   "inicio": 340.45,
-   "fim": 347.2,
+   "inicio": 340.28,
+   "fim": 347.37,
    "papel": "atendente",
-   "texto": "Okay, um, yeah. So are you gonna pay over the phone or do you want me to send you the link for online payment?"
+   "texto": "Okay, um, yeah, so are you gonna pay over the phone or do you want me to send you the link for online payment?"
   },
   {
-   "inicio": 347.91,
-   "fim": 353.25,
+   "inicio": 347.74,
+   "fim": 353.42,
    "papel": "cliente",
    "texto": "Just send me the link for online payment. It would be fine. I just wanted to know if everything was available for me."
   },
   {
-   "inicio": 353.83,
-   "fim": 366.21,
+   "inicio": 353.66,
+   "fim": 366.38,
    "papel": "atendente",
    "texto": "Yeah, I will send you the link right now. Uh if you have any questions or concerns, please feel free to reach out to me or anyone else here directly, um, and we will be happy to assist."
   },
   {
-   "inicio": 367.14,
-   "fim": 368.35,
-   "papel": "atendente",
-   "texto": "No sé qué es lo que"
-  },
-  {
-   "inicio": 367.17,
-   "fim": 369.6,
+   "inicio": 367.0,
+   "fim": 369.77,
    "papel": "cliente",
-   "texto": "Thank you so much, Alec. Have a good day."
+   "texto": "Uh, thank you so much, Alex. Have a good day."
   }
  ],
  "voz": {

@@ -6,59 +6,59 @@
  "itens": {
   "empresa": {
    "falhas": 3,
-   "apontadas": 22,
+   "apontadas": 23,
    "achadas": 3,
-   "precisao": 0.136,
+   "precisao": 0.13,
    "cobertura": 1.0,
-   "acerto": 0.321
+   "acerto": 0.286
   },
   "nome": {
    "falhas": 9,
-   "apontadas": 10,
+   "apontadas": 15,
    "achadas": 5,
-   "precisao": 0.5,
+   "precisao": 0.333,
    "cobertura": 0.556,
-   "acerto": 0.679
+   "acerto": 0.5
   },
   "oferece_ajuda": {
    "falhas": 3,
-   "apontadas": 4,
-   "achadas": 3,
-   "precisao": 0.75,
-   "cobertura": 1.0,
-   "acerto": 0.964
-  },
-  "identifica_cliente": {
-   "falhas": 5,
-   "apontadas": 4,
-   "achadas": 2,
-   "precisao": 0.5,
-   "cobertura": 0.4,
-   "acerto": 0.821
-  },
-  "empatia": {
-   "falhas": 2,
    "apontadas": 5,
    "achadas": 2,
    "precisao": 0.4,
-   "cobertura": 1.0,
-   "acerto": 0.643
+   "cobertura": 0.667,
+   "acerto": 0.857
+  },
+  "identifica_cliente": {
+   "falhas": 5,
+   "apontadas": 3,
+   "achadas": 2,
+   "precisao": 0.667,
+   "cobertura": 0.4,
+   "acerto": 0.857
+  },
+  "empatia": {
+   "falhas": 2,
+   "apontadas": 6,
+   "achadas": 0,
+   "precisao": 0.0,
+   "cobertura": 0.0,
+   "acerto": 0.464
   },
   "proximo_passo": {
    "falhas": 0,
-   "apontadas": 26,
+   "apontadas": 25,
    "achadas": 0,
    "precisao": 0.0,
    "cobertura": null,
-   "acerto": 0.071
+   "acerto": 0.107
   },
   "mais_ajuda": {
    "falhas": 15,
-   "apontadas": 11,
-   "achadas": 11,
-   "precisao": 1.0,
-   "cobertura": 0.733,
-   "acerto": 0.857
+   "apontadas": 9,
+   "achadas": 6,
+   "precisao": 0.667,
+   "cobertura": 0.4,
+   "acerto": 0.571
   },
   "despedida": {
    "falhas": 1,
@@ -71,10 +71,20 @@
  },
  "total": {
   "falhas": 38,
-  "apontadas": 110,
-  "achadas": 27,
-  "precisao": 0.245,
-  "cobertura": 0.711,
-  "acerto": 0.549
+  "apontadas": 114,
+  "achadas": 19,
+  "precisao": 0.167,
+  "cobertura": 0.5,
+  "acerto": 0.46
+ },
+ "ic95": {
+  "precisao": [
+   0.083,
+   0.25
+  ],
+  "cobertura": [
+   0.312,
+   0.667
+  ]
  }
 }
