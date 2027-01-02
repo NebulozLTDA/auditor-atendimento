@@ -3,15 +3,15 @@
  "parte": "teste",
  "fonte": "telefone",
  "casos": 448,
- "automatico": 0.777,
- "acerto_do_automatico": 0.908,
+ "automatico": 0.788,
+ "acerto_do_automatico": 0.926,
  "acerto_ic95": [
-  0.876,
-  0.939
+  0.9,
+  0.949
  ],
  "falhas": 96,
- "falhas_apontadas": 72,
- "falhas_para_revisao": 17,
- "falhas_perdidas": 7,
- "alarmes_falsos": 21
+ "falhas_apontadas": 73,
+ "falhas_para_revisao": 18,
+ "falhas_perdidas": 5,
+ "alarmes_falsos": 20
 }
