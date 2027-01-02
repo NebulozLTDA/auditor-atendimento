@@ -2,12 +2,12 @@
  "nucleos": 4,
  "ligacao_min": 10.4,
  "segundos": {
-  "detector_de_voz": 8.9,
-  "transcricao": 37.6,
-  "llm": 47.8
+  "detector_de_voz": 8.6,
+  "transcricao": 32.1,
+  "llm": 35.7
  },
  "portugues_vezes_mais_rapido_que_a_fala": {
-  "parakeet": 24.4,
-  "whisper": 3.7
+  "parakeet": 28.1,
+  "whisper": 4.6
  }
 }

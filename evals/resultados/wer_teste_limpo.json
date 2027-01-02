@@ -3,25 +3,25 @@
  "condicao": "limpo",
  "ligacoes": 56,
  "palavras": 82375,
- "wer": 0.0968,
+ "wer": 0.0865,
  "ic95": [
-  0.0822,
-  0.1123
+  0.0741,
+  0.0994
  ],
  "por_sotaque": {
-  "en-AU": 0.0438,
-  "en-US_General": 0.046,
-  "en-CA": 0.0478,
-  "en-IE": 0.0705,
-  "en-US_Southern": 0.0738,
-  "en-ZA": 0.0908,
-  "en-US_Aave": 0.0946,
-  "en-GB_WLS": 0.1091,
-  "en-MX": 0.1227,
-  "en-GB_SCT": 0.123,
-  "en-GB": 0.1293,
-  "en-CN": 0.1414,
-  "en-IN": 0.1691,
-  "en-SG": 0.1904
+  "en-CA": 0.038,
+  "en-AU": 0.0417,
+  "en-US_General": 0.0425,
+  "en-US_Southern": 0.0581,
+  "en-IE": 0.0706,
+  "en-ZA": 0.0834,
+  "en-US_Aave": 0.0885,
+  "en-GB_WLS": 0.0993,
+  "en-GB": 0.1167,
+  "en-IN": 0.1173,
+  "en-GB_SCT": 0.1179,
+  "en-MX": 0.1244,
+  "en-CN": 0.1391,
+  "en-SG": 0.1563
  }
 }
